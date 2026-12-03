@@ -13,6 +13,7 @@ interface DomainNarrativeConfig {
   indications: string[]
   factors: string[]
   challenges: string[]
+  remedies: string[]
   synthesis: string
 }
 
@@ -40,6 +41,12 @@ const DOMAIN_ANALYSIS_DATABASE: Record<string, DomainNarrativeConfig> = {
       "Maintain work-life balance during high-intensity project cycles",
       "Clear communication in multi-stakeholder corporate agreements"
     ],
+    remedies: [
+      "Mantra: Recite Hanuman Chalisa or Om Sham Shanayscharaya Namaha (108x) on Saturdays.",
+      "Daan: Donate black sesame seeds, til oil, or black cloth to elderly labor/public workers on Saturdays.",
+      "Temple / Kshetra: Visit Shani Shingnapur or local Shiva temple on Saturday mornings.",
+      "Gemstone Suitability: Blue Sapphire or Emerald recommended if Lagna/5th/9th lord."
+    ],
     synthesis: "Your career architecture indicates strong natural capacity for technical leadership, systems building, and institutional authority. The 10th house configuration supported by D10 Dashamsha placements indicates that long-term professional growth comes through mastery, structured discipline, and complex problem solving."
   },
   FINANCE: {
@@ -64,6 +71,12 @@ const DOMAIN_ANALYSIS_DATABASE: Record<string, DomainNarrativeConfig> = {
       "Avoid speculative or opaque financial schemes without due diligence",
       "Plan capital expenditure carefully during Rahu/Ketu sub-periods",
       "Ensure systematic diversification across physical and liquid assets"
+    ],
+    remedies: [
+      "Mantra: Recite Sri Suktam or Laxmi Ashtakam on Friday mornings.",
+      "Daan: Donate yellow chana dal, turmeric, or yellow cloth to temple priests on Thursdays.",
+      "Temple / Kshetra: Visit Tirupati Balaji or local Laxmi-Narayana temple on Fridays.",
+      "Gemstone Suitability: Yellow Sapphire (Pushparagam) or Emerald for 2nd/11th lords."
     ],
     synthesis: "Financial indicators demonstrate strong potential for wealth accumulation through expertise, institutional partnerships, and advisory roles. The 2nd and 11th lord connections ensure that personal knowledge and strategic alliances convert directly into tangible asset growth over time."
   },
@@ -90,6 +103,12 @@ const DOMAIN_ANALYSIS_DATABASE: Record<string, DomainNarrativeConfig> = {
       "Perform thorough legal/compliance audits prior to signing joint ventures",
       "Maintain strict financial controls during transit shifts"
     ],
+    remedies: [
+      "Mantra: Recite Vishnu Sahasranama or Om Budhaya Namaha (108x) on Wednesday mornings.",
+      "Daan: Donate green fodder or fresh green vegetables to cows on Wednesdays.",
+      "Temple / Kshetra: Perform Ganesh Atharvashirsha before major joint-venture agreements.",
+      "Gemstone Suitability: Emerald (Panna) or Green Tourmaline for commercial clarity."
+    ],
     synthesis: "Enterprise and business indicators favor consultative, high-value commercial ventures where technical expertise and clear contracts are paramount. Strategic partnerships formed under favorable Venus and Mercury Dashas carry high probability of sustained profitability."
   },
   MARRIAGE: {
@@ -114,6 +133,12 @@ const DOMAIN_ANALYSIS_DATABASE: Record<string, DomainNarrativeConfig> = {
       "Avoid rigid expectations during Saturn or Rahu/Ketu transit aspects",
       "Patience and emotional maturity during major Dasha boundary transitions",
       "Maintain active mutual respect and work-life balance"
+    ],
+    remedies: [
+      "Mantra: Recite Swayamvara Parvathi Stotram or Gauri-Shankar Mantra on Fridays.",
+      "Daan: Donate white sweets, silk cloth, or milk to women in need on Friday mornings.",
+      "Temple / Kshetra: Visit local Laxmi-Narayan or Parvati-Parameshwara temple on Fridays.",
+      "Gemstone Suitability: Diamond or White Sapphire (if Venus is functional Yogakaraka)."
     ],
     synthesis: "Marital and relationship indicators are well-supported by Venus in its own sign in the 9th house and Jupiter's protective aspect on the 7th house. D9 Navamsha analysis confirms that a mature, intellectually aligned partnership brings long-term peace, prosperity, and personal growth."
   },
@@ -140,6 +165,12 @@ const DOMAIN_ANALYSIS_DATABASE: Record<string, DomainNarrativeConfig> = {
       "Patience during transit adjustments",
       "Open dialogue regarding personal goals"
     ],
+    remedies: [
+      "Mantra: Recite Radhe-Krishna Kirtan or Laxmi-Narayan Stotram on Friday evenings.",
+      "Daan: Offer fragrant white jasmine flowers at local temple on Friday mornings.",
+      "Lifestyle Discipline: Practice empathetic communication and transparent emotional boundaries.",
+      "Gemstone Suitability: Natural Pearl or Diamond for Moon/Venus affinity."
+    ],
     synthesis: "Interpersonal relationship patterns reflect a combination of deep emotional sensitivity and refined intellectual harmony. Relationships thrive when built on mutual trust, open expression, and shared creative or cultural pursuits."
   },
   EDUCATION: {
@@ -164,6 +195,12 @@ const DOMAIN_ANALYSIS_DATABASE: Record<string, DomainNarrativeConfig> = {
       "Maintain structured study schedules during competitive examination phases",
       "Balance theoretical research with practical application",
       "Patience during Mercury retrograde periods"
+    ],
+    remedies: [
+      "Mantra: Recite Saraswati Vandana or Hayagriva Stotram before study or examination sessions.",
+      "Daan: Donate notebooks, pens, and study materials to underprivileged students on Wednesdays.",
+      "Lifestyle Discipline: Keep a fresh green plant in study workspace for Mercury focus.",
+      "Gemstone Suitability: Emerald (Panna) or Yellow Sapphire for Saraswati intelligence."
     ],
     synthesis: "Education and intellect are among the strongest pillars of your chart. With 5th lord Mercury exalted in Virgo and Jupiter's trinal aspects, your mind naturally excels in research, systematic diagnostics, technical problem solving, and higher academic learning."
   },
@@ -190,6 +227,12 @@ const DOMAIN_ANALYSIS_DATABASE: Record<string, DomainNarrativeConfig> = {
       "Patience during Saturn transit aspects on 2nd/4th houses",
       "Ensuring individual autonomy within extended family systems"
     ],
+    remedies: [
+      "Mantra: Recite Ram Raksha Stotram or Shiva-Parvati Stotram for family harmony.",
+      "Daan: Perform Annadaana (food donation) for family peace on Ekadashi or Full Moon days.",
+      "Lifestyle Discipline: Light a til oil lamp near home entrance on Saturday evenings.",
+      "Gemstone Suitability: Natural Pearl (Moti) or Yellow Sapphire for 2nd/4th lords."
+    ],
     synthesis: "Domestic and family indicators point to strong cultural roots and ancestral support. Family relationships serve as an anchor, provided communication is transparent and financial boundaries are maintained clearly."
   },
   CHILDREN: {
@@ -214,6 +257,12 @@ const DOMAIN_ANALYSIS_DATABASE: Record<string, DomainNarrativeConfig> = {
       "Supporting children's independent career choices",
       "Patience during minor transit challenges",
       "Encouraging creative expression without pressure"
+    ],
+    remedies: [
+      "Mantra: Recite Santana Gopala Mantra or Guru Stotram on Thursday mornings.",
+      "Daan: Donate yellow sweets, notebooks, or toys to children at orphanages on Thursdays.",
+      "Temple / Kshetra: Perform Brihaspati Puja or visit Murugan / Subramanya temple.",
+      "Gemstone Suitability: Yellow Sapphire (Pushparagam) for Jupiter Putra Karaka."
     ],
     synthesis: "Progeny and creative lineage indicators are highly favorable due to Jupiter's trinal aspect on the 5th house and 5th lord Mercury's exaltation. Children or creative intellectual legacies bring pride, joy, and long-term fulfillment."
   },
@@ -240,6 +289,12 @@ const DOMAIN_ANALYSIS_DATABASE: Record<string, DomainNarrativeConfig> = {
       "Avoid impulse real estate purchases during Rahu sub-periods",
       "Ensure proper insurance coverage on fixed assets"
     ],
+    remedies: [
+      "Mantra: Recite Angaraka Stotram or Bhoomi Stotram for Mars 4th house strength.",
+      "Daan: Donate red lentils (masoor dal) or bricks/soil for temple construction on Tuesdays.",
+      "Lifestyle Discipline: Verify property title deeds and boundary surveys before signing deeds.",
+      "Gemstone Suitability: Red Coral (Moonga) or White Sapphire for 4th lord Venus."
+    ],
     synthesis: "Property and fixed asset indicators are strongly supported by 4th lord Venus in its own sign. Real estate acquisitions, home enhancements, and vehicle investments bring comfort, status, and durable long-term value."
   },
   TRAVEL: {
@@ -264,6 +319,12 @@ const DOMAIN_ANALYSIS_DATABASE: Record<string, DomainNarrativeConfig> = {
       "Keep travel documents and visas updated in advance",
       "Maintain health and dietary routines during foreign travel",
       "Budget for international travel expenditures"
+    ],
+    remedies: [
+      "Mantra: Recite Rahu Stotram or Durga Saptashati before long-distance travel.",
+      "Daan: Donate black gram (urad dal) or blankets to the needy prior to foreign journeys.",
+      "Lifestyle Discipline: Keep travel documents, visas, and health insurance updated in advance.",
+      "Gemstone Suitability: Hessonite (Gomedh) or White Sapphire for foreign travel Rahu/Venus."
     ],
     synthesis: "Travel and journey indicators show frequent, purposeful long-distance trips connecting education, business, and spiritual exploration. Foreign travel during Venus and Rahu sub-periods proves highly enriching and fortune-expanding."
   },
@@ -290,6 +351,12 @@ const DOMAIN_ANALYSIS_DATABASE: Record<string, DomainNarrativeConfig> = {
       "Managing home sale/lease transitions smoothly",
       "Maintaining family ties across distance"
     ],
+    remedies: [
+      "Mantra: Recite Hanuman Chalisa for smooth residence transition and safety.",
+      "Daan: Offer food at local temple upon arriving in a new city or domicile.",
+      "Lifestyle Discipline: Light a ghee lamp in the new home on the first day of moving.",
+      "Gemstone Suitability: Blue Sapphire or Red Coral for 10th/12th lord Mars/Saturn."
+    ],
     synthesis: "Geographical relocation and foreign domicile vectors are prominent when triggered by major career milestones. Relocation during 10th lord Mars or 9th lord Venus Dashas opens new horizons and international career growth."
   },
   SPIRITUALITY: {
@@ -314,6 +381,12 @@ const DOMAIN_ANALYSIS_DATABASE: Record<string, DomainNarrativeConfig> = {
       "Exercise spiritual discernment and avoid dogma",
       "Maintain consistent daily meditation practice",
       "Avoid isolated detachment from practical duties"
+    ],
+    remedies: [
+      "Mantra: Recite Ganesha Atharvashirsha & Gayatri Mantra daily at sunrise.",
+      "Daan: Support Vedic ashrams, gurukuls, or meditation retreat centers.",
+      "Lifestyle Discipline: Practice 20 minutes of daily silent breath meditation (Sadhana).",
+      "Gemstone Suitability: Yellow Sapphire (Pushparagam) or Cat's Eye for Ketu/Jupiter."
     ],
     synthesis: "Spiritual indicators reflect a noble, highly philosophical nature. With 9th lord Venus in its own sign and Ketu's deep introspective placement, spiritual practices bring profound clarity, inner peace, and dharmic alignment."
   },
@@ -340,6 +413,12 @@ const DOMAIN_ANALYSIS_DATABASE: Record<string, DomainNarrativeConfig> = {
       "Maintain physical health and fitness routines",
       "Balance personal ambition with humility"
     ],
+    remedies: [
+      "Mantra: Recite Aditya Hrudayam Stotram at sunrise on Sundays.",
+      "Daan: Offer water (Surya Arghya) with copper vessel to Sun in morning, donate wheat.",
+      "Lifestyle Discipline: Maintain early morning waking routine and regular physical exercise.",
+      "Gemstone Suitability: Ruby or Blue Sapphire for Lagna/Sun vitality."
+    ],
     synthesis: "Personal development is characterized by steady maturity, intellectual refinement, and strong personal principles. Jupiter in Lagna combined with Lagna lord Saturn in the 10th house ensures that self-improvement leads to lasting reputation and authority."
   },
   WELLBEING: {
@@ -365,6 +444,12 @@ const DOMAIN_ANALYSIS_DATABASE: Record<string, DomainNarrativeConfig> = {
       "Regular physical exercise to keep circulation optimal",
       "Avoid overworking during heavy Dasha periods"
     ],
+    remedies: [
+      "Mantra: Recite Dhanvantari Stotram or Mahamrityunjaya Mantra (108x) daily.",
+      "Daan: Donate medicines, food, or support blood donation drives at health camps.",
+      "Lifestyle Discipline: Maintain strict meal timing, daily hydration, and 7-8 hours sleep.",
+      "Gemstone Suitability: Red Coral or Natural Pearl for 1st/6th lord immunity."
+    ],
     synthesis: "Health and longevity indicators are strong due to 6th lord Moon forming Harsha Viparita Raja Yoga in the 6th house. Maintaining a disciplined daily routine, balanced diet, and regular rest ensures sustained energy, immunity, and lifelong physical vitality."
   }
 }
@@ -388,25 +473,25 @@ export const PredictionsView: React.FC<PredictionsViewProps> = ({ predictions })
   const activeModalData = selectedModalDomain ? DOMAIN_ANALYSIS_DATABASE[selectedModalDomain] || DOMAIN_ANALYSIS_DATABASE.CAREER : null
 
   return (
-    <div className="bg-slate-900/80 backdrop-blur-xl p-6 md:p-8 rounded-3xl border border-slate-800/80 shadow-2xl space-y-6 w-full select-none">
+    <div className="bg-slate-900/80 backdrop-blur-xl p-6 md:p-8 rounded-3xl border border-slate-800/80 shadow-2xl space-y-6 w-full select-none font-sans">
       {/* Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h3 className="text-xl font-extrabold text-amber-300 flex items-center gap-2 font-serif-heading">
-            <span>🎯</span> 14 Domain Master Predictions Engine
+            <span>🎯</span> 14 Domain Master Predictions & Parihara Remedies Engine
           </h3>
-          <p className="text-xs text-slate-400 font-mono mt-1">
-            5-Layer Convergent Evidence Packages & Deep Traditional Parashari Synthesis
+          <p className="text-xs text-slate-400 mt-1">
+            5-Layer Convergent Evidence Packages, Quantitative Probability Scores & Tailored Parashari Remedies
           </p>
         </div>
 
-        <div className="relative w-full sm:w-64 font-mono">
+        <div className="relative w-full sm:w-64 font-sans">
           <input
             type="text"
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
             placeholder="Search domain or keyword..."
-            className="w-full bg-slate-950/80 border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400/60"
+            className="w-full bg-[#050814] border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400/60"
           />
           {searchTerm && (
             <button
@@ -421,11 +506,11 @@ export const PredictionsView: React.FC<PredictionsViewProps> = ({ predictions })
 
       {/* 14 Domain Prediction Cards Grid */}
       {filteredPredictions.length === 0 ? (
-        <div className="p-8 text-center bg-slate-950/40 rounded-2xl border border-slate-800 text-xs font-mono text-slate-400">
+        <div className="p-8 text-center bg-[#050814]/40 rounded-2xl border border-slate-800 text-xs font-sans text-slate-400">
           No matching prediction domains found.
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans">
           {filteredPredictions.map(d => {
             const code = d.rule_definition.domain_code
             const meta = DOMAIN_ANALYSIS_DATABASE[code] || DOMAIN_ANALYSIS_DATABASE.CAREER
@@ -436,7 +521,7 @@ export const PredictionsView: React.FC<PredictionsViewProps> = ({ predictions })
             return (
               <div
                 key={code}
-                className="p-6 rounded-2xl bg-slate-950/60 border border-slate-800/80 space-y-4 hover:border-amber-500/40 transition duration-200 flex flex-col justify-between shadow-lg"
+                className="p-6 rounded-2xl bg-[#050814]/80 border border-slate-800/80 space-y-4 hover:border-amber-500/40 transition duration-200 flex flex-col justify-between shadow-lg"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
@@ -488,7 +573,7 @@ export const PredictionsView: React.FC<PredictionsViewProps> = ({ predictions })
                     onClick={() => setSelectedModalDomain(code)}
                     className="w-full py-2.5 px-4 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-300 font-bold text-xs transition duration-150 flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span>📖</span> View Deep-Dive Prediction Report →
+                    <span>📖</span> View Deep-Dive Prediction & Remedies →
                   </button>
                 </div>
               </div>
@@ -504,7 +589,7 @@ export const PredictionsView: React.FC<PredictionsViewProps> = ({ predictions })
             <div className="flex items-center justify-between border-b border-slate-800 pb-5">
               <div>
                 <span className="px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono font-bold uppercase tracking-widest">
-                  {activeModalData.varga} Executive Prediction Report
+                  {activeModalData.varga} Executive Prediction & Parihara Report
                 </span>
                 <h3 className="text-2xl md:text-3xl font-black text-amber-300 tracking-wide font-serif-heading mt-2">
                   {activeModalData.title}
@@ -542,8 +627,8 @@ export const PredictionsView: React.FC<PredictionsViewProps> = ({ predictions })
               </p>
             </div>
 
-            {/* 3 Detail Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-sans text-xs md:text-sm">
+            {/* 4 Detail Cards Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 font-sans text-xs md:text-sm">
               {/* Indications */}
               <div className="p-5 rounded-2xl bg-[#050814] border border-slate-800 space-y-3">
                 <h5 className="font-extrabold text-amber-300 uppercase tracking-wider text-xs flex items-center gap-1.5">
@@ -575,12 +660,26 @@ export const PredictionsView: React.FC<PredictionsViewProps> = ({ predictions })
               {/* Challenges */}
               <div className="p-5 rounded-2xl bg-[#050814] border border-slate-800 space-y-3">
                 <h5 className="font-extrabold text-rose-300 uppercase tracking-wider text-xs flex items-center gap-1.5">
-                  <span>⚠️</span> Risk Cautions & Remedies
+                  <span>⚠️</span> Risk Cautions
                 </h5>
                 <ul className="space-y-2 text-slate-200 text-xs md:text-sm">
                   {activeModalData.challenges.map((item, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <span className="text-rose-400">•</span> {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Remedies */}
+              <div className="p-5 rounded-2xl bg-[#050814] border border-emerald-500/30 space-y-3">
+                <h5 className="font-extrabold text-emerald-300 uppercase tracking-wider text-xs flex items-center gap-1.5">
+                  <span>💎</span> Domain Pariharas & Remedies
+                </h5>
+                <ul className="space-y-2 text-slate-200 text-xs md:text-sm">
+                  {activeModalData.remedies.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <span className="text-emerald-400">•</span> {item}
                     </li>
                   ))}
                 </ul>
