@@ -83,10 +83,13 @@ class CanonicalAstrologyEvidence(BaseModel):
         """Backward-compatibility alias property returning ashtakavarga_suite."""
         return self.ashtakavarga_suite
 
+_CANONICAL_RAM_CACHE: Dict[str, CanonicalAstrologyEvidence] = {}
+
 class CanonicalEvidencePipeline:
     """
     Authoritative Master Pipeline.
     Executes the complete local deterministic astrology calculation chain once.
+    Uses in-memory RAM caching for sub-millisecond repeated birth query resolution.
     """
 
     @classmethod
@@ -96,6 +99,10 @@ class CanonicalEvidencePipeline:
         query_dt: Optional[datetime] = None,
         astronomy_provider: Optional[BaseAstronomyProvider] = None
     ) -> CanonicalAstrologyEvidence:
+        cache_key = f"{birth_input.name}_{birth_input.year}_{birth_input.month}_{birth_input.day}_{birth_input.hour}_{birth_input.minute}_{birth_input.second}_{birth_input.latitude}_{birth_input.longitude}_{birth_input.timezone_str}_{query_dt.isoformat() if query_dt else 'no_query_dt'}"
+        if cache_key in _CANONICAL_RAM_CACHE:
+            return _CANONICAL_RAM_CACHE[cache_key]
+
         if not astronomy_provider:
             astronomy_provider = SkyfieldJPLProvider()
 
@@ -200,7 +207,7 @@ class CanonicalEvidencePipeline:
         }
         master_hash = hashlib.sha256(json.dumps(master_payload, sort_keys=True).encode("utf-8")).hexdigest()
 
-        return CanonicalAstrologyEvidence(
+        res = CanonicalAstrologyEvidence(
             birth_input=birth_input,
             canonical_chart=canonical_chart,
             varga_suite=varga_suite,
@@ -222,5 +229,7 @@ class CanonicalEvidencePipeline:
             temporal_calculation_hash=temporal_hash,
             master_evidence_hash=master_hash
         )
+        _CANONICAL_RAM_CACHE[cache_key] = res
+        return res
 
 generate_canonical_evidence = CanonicalEvidencePipeline.generate_canonical_evidence

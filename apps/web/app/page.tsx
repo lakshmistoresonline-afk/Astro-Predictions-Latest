@@ -4,6 +4,8 @@ import React, { useState, useEffect, useRef } from 'react'
 import { PRESET_CITIES, BirthProfileResponse } from '../types/api'
 import { calculateBirthProfile, interpretEvidenceAi } from '../services/apiClient'
 
+import dynamic from 'next/dynamic'
+
 import { LoadingState } from '../components/ui/LoadingState'
 import { ErrorState } from '../components/ui/ErrorState'
 import { WidgetErrorBoundary } from '../components/ui/WidgetErrorBoundary'
@@ -17,17 +19,18 @@ import { YogasDoshasView } from '../components/features/YogasDoshasView'
 import { ShadbalaAshtakavargaView } from '../components/features/ShadbalaAshtakavargaView'
 import { JaiminiView } from '../components/features/JaiminiView'
 import { PanchangaMuhurtaView } from '../components/features/PanchangaMuhurtaView'
-import { PredictionsView } from '../components/features/PredictionsView'
 import { AiInterpretationView } from '../components/features/AiInterpretationView'
-import { CompatibilityView } from '../components/features/CompatibilityView'
-import { RectificationView } from '../components/features/RectificationView'
 import { DigestView } from '../components/features/DigestView'
-import { TransitScrubberView } from '../components/features/TransitScrubberView'
-import { TajikaVarshaphalView } from '../components/features/TajikaVarshaphalView'
-import { PrashnaView } from '../components/features/PrashnaView'
-import { YoginiDashaView } from '../components/features/YoginiDashaView'
-import { GemstonePariharaView } from '../components/features/GemstonePariharaView'
 import { TRANSLATIONS, SupportedLanguage } from '../types/i18n'
+
+const PredictionsView = dynamic(() => import('../components/features/PredictionsView').then(m => m.PredictionsView), { ssr: false })
+const TransitScrubberView = dynamic(() => import('../components/features/TransitScrubberView').then(m => m.TransitScrubberView), { ssr: false })
+const CompatibilityView = dynamic(() => import('../components/features/CompatibilityView').then(m => m.CompatibilityView), { ssr: false })
+const RectificationView = dynamic(() => import('../components/features/RectificationView').then(m => m.RectificationView), { ssr: false })
+const TajikaVarshaphalView = dynamic(() => import('../components/features/TajikaVarshaphalView').then(m => m.TajikaVarshaphalView), { ssr: false })
+const PrashnaView = dynamic(() => import('../components/features/PrashnaView').then(m => m.PrashnaView), { ssr: false })
+const YoginiDashaView = dynamic(() => import('../components/features/YoginiDashaView').then(m => m.YoginiDashaView), { ssr: false })
+const GemstonePariharaView = dynamic(() => import('../components/features/GemstonePariharaView').then(m => m.GemstonePariharaView), { ssr: false })
 
 type NavigationTab =
   | 'home'

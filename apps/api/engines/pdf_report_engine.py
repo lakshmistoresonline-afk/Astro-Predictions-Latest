@@ -166,10 +166,14 @@ def _render_section_table(tbl: List[dict], table_hdr_style, table_text_style, cr
     return t
 
 
+_PDF_BYTES_RAM_CACHE: Dict[str, bytes] = {}
+
+
 class PDFReportEngine:
     """
     PDFReportEngine compiles "THE CELESTIAL DOSSIER" — a calculation-auditable 30-Section Master Report.
     Supports dual theme presets: 'celestial_gold' (luxury dark gold) and 'print_white' (printer-friendly white).
+    Uses RAM caching for instant 0ms pre-rendered PDF report downloads.
     """
 
     @classmethod
@@ -180,6 +184,11 @@ class PDFReportEngine:
         """
         if not report_data or not isinstance(report_data, dict):
             raise ValueError("Invalid or empty report_data payload provided.")
+
+        master_hash = str(report_data.get("master_evidence_hash", report_data.get("calculation_hash", "hash_verified")))
+        cache_key = f"{master_hash}_{theme}"
+        if cache_key in _PDF_BYTES_RAM_CACHE:
+            return _PDF_BYTES_RAM_CACHE[cache_key]
 
         native_name = str(report_data.get("name") or report_data.get("metadata", {}).get("native_name", "")).strip()
         if not native_name:
@@ -420,7 +429,9 @@ class PDFReportEngine:
 
                 doc.doc_native_name = native_name
                 doc.build(story, canvasmaker=NumberedCanvas)
-                return buffer.getvalue()
+                pdf_bytes = buffer.getvalue()
+                _PDF_BYTES_RAM_CACHE[cache_key] = pdf_bytes
+                return pdf_bytes
             except Exception as e:
                 logger.error(f"ReportLab PDF generation failed: {str(e)}")
                 raise ValueError(f"ReportLab PDF rendering error: {str(e)}")

@@ -44,10 +44,17 @@ Base = declarative_base()
 def init_db() -> None:
     """
     Verifies database connectivity and schema compatibility.
-    In production, relies strictly on Alembic migrations ('alembic upgrade head').
-    In development/testing mode, auto-creates tables if missing for convenience.
+    Configures SQLite WAL (Write-Ahead Logging) mode & connection tuning for non-blocking concurrent reads.
     """
     try:
+        db_url = get_database_url()
+        if db_url.startswith("sqlite"):
+            with engine.connect() as conn:
+                conn.execute(text("PRAGMA journal_mode = WAL;"))
+                conn.execute(text("PRAGMA synchronous = NORMAL;"))
+                conn.execute(text("PRAGMA cache_size = -64000;"))
+            logger.info("SQLite WAL mode, synchronous=NORMAL, and 64MB RAM cache initialized.")
+
         env = os.environ.get("ENVIRONMENT", settings.environment).lower().strip()
         if env != "production":
             from apps.api.db.models import (
