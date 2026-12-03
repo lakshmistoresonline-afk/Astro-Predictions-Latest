@@ -2,7 +2,7 @@ import logging
 from datetime import datetime, timezone
 from fastapi import FastAPI, Request, Response, HTTPException, Depends, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.exceptions import RequestValidationError
 from sqlalchemy.orm import Session
 
@@ -602,3 +602,33 @@ def calculate_gemstone_matrix(req: BirthProfileRequest):
     except Exception as e:
         logger.exception("Error in calculate_gemstone_matrix")
         raise CalculationEngineError("Gemstone matrix calculation failed.")
+
+@app.post("/api/v1/ai/chat-stream")
+def stream_ai_chat(req: AIInterpretationApiRequest):
+    try:
+        bi_dict = req.birth_input
+        b_inp = BirthInput(
+            name=str(bi_dict.get("name", "Native")),
+            year=int(bi_dict["year"]),
+            month=int(bi_dict["month"]),
+            day=int(bi_dict["day"]),
+            hour=int(bi_dict["hour"]),
+            minute=int(bi_dict["minute"]),
+            second=int(bi_dict.get("second", 0)),
+            timezone_str=str(bi_dict["timezone_str"]).strip(),
+            latitude=float(bi_dict["latitude"]),
+            longitude=float(bi_dict["longitude"])
+        )
+        master_evidence = CanonicalEvidencePipeline.generate_canonical_evidence(b_inp)
+        domain = req.domain or "CAREER"
+        prompt = req.prompt or "Explain domain factors"
+
+        generator = AIService.stream_chat_interpretation(
+            prompt=prompt,
+            evidence=master_evidence.model_dump(),
+            domain=domain
+        )
+        return StreamingResponse(generator, media_type="text/event-stream")
+    except Exception as e:
+        logger.exception("Error in stream_ai_chat")
+        raise CalculationEngineError("Streaming AI chat failed.")

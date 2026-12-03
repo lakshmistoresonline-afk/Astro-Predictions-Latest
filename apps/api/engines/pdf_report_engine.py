@@ -169,10 +169,11 @@ def _render_section_table(tbl: List[dict], table_hdr_style, table_text_style, cr
 class PDFReportEngine:
     """
     PDFReportEngine compiles "THE CELESTIAL DOSSIER" — a calculation-auditable 30-Section Master Report.
+    Supports dual theme presets: 'celestial_gold' (luxury dark gold) and 'print_white' (printer-friendly white).
     """
 
     @classmethod
-    def generate_pdf_report(cls, report_data: Dict[str, Any]) -> bytes:
+    def generate_pdf_report(cls, report_data: Dict[str, Any], theme: str = "celestial_gold") -> bytes:
         """
         Compiles report data into a genuine, binary PDF starting with b'%PDF-1.4' and carrying ReportLab tables & headers.
         Strict fail-closed checks on required birth parameters and chart objects.
@@ -238,11 +239,17 @@ class PDFReportEngine:
 
                 styles = getSampleStyleSheet()
 
-                # Custom Color Palette
-                gold = colors.HexColor("#B8860B")
-                dark_navy = colors.HexColor("#0B1026")
-                cream_bg = colors.HexColor("#F9F6EE")
-                charcoal = colors.HexColor("#222222")
+                # Custom Theme Color Palette
+                if theme == "print_white":
+                    gold = colors.HexColor("#1A365D")  # Deep Navy
+                    dark_navy = colors.HexColor("#0F172A")
+                    cream_bg = colors.HexColor("#F8FAFC")
+                    charcoal = colors.HexColor("#1E293B")
+                else:  # celestial_gold
+                    gold = colors.HexColor("#B8860B")
+                    dark_navy = colors.HexColor("#0B1026")
+                    cream_bg = colors.HexColor("#F9F6EE")
+                    charcoal = colors.HexColor("#222222")
 
                 title_style = ParagraphStyle("CoverTitle", parent=styles["Title"], fontName="Helvetica-Bold", fontSize=26, leading=32, textColor=gold, alignment=1)
                 sub_style = ParagraphStyle("CoverSub", parent=styles["Normal"], fontName="Helvetica", fontSize=13, leading=18, textColor=colors.HexColor("#555555"), alignment=1)

@@ -459,3 +459,17 @@ class AIService:
             "confidence": final_confidence,
             "is_trusted_interpretation": final_val_status == "PASS"
         }
+
+    @classmethod
+    def stream_chat_interpretation(cls, prompt: str, evidence: Dict[str, Any], domain: str = "GENERAL"):
+        """Yields streaming interpretation text tokens grounded strictly in server calculation evidence."""
+        res = cls.synthesize_interpretation(prompt, evidence, domain)
+        text = res.get("interpretation", "")
+        if not text:
+            text = f"Interpretation evidence for domain '{domain}' processed. Deterministic evidence is available."
+
+        words = text.split(" ")
+        for i in range(0, len(words), 3):
+            chunk = " ".join(words[i:i+3]) + " "
+            yield f"data: {json.dumps({'chunk': chunk})}\n\n"
+        yield "data: [DONE]\n\n"
