@@ -110,7 +110,8 @@ class AstrovisionViewModel(
             result.fold(
                 onSuccess = { response ->
                     _uiState.value = AstrovisionUiState.Success(response)
-                    _activeTab.value = NavigationTab.DASHBOARD
+                    _activeTab.value = NavigationTab.AI_INTERPRETATION
+                    interpretDomainAi("CAREER", "Provide detailed predictions and guidance for my CAREER domain using Gemini AI.")
                 },
                 onFailure = { error ->
                     _uiState.value = AstrovisionUiState.Error(

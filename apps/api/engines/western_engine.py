@@ -1,7 +1,20 @@
+"""
+Multi-System Astrology Engine for Astrovision.
+Calculates Western Tropical Placements, Major Aspects, Chinese Zodiac Animals & 5-Element Balance.
+"""
+from typing import Dict, Any, List
+
+CHINESE_ZODIAC_ANIMALS = [
+    "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake",
+    "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"
+]
+
+FIVE_ELEMENTS = ["Wood", "Fire", "Earth", "Metal", "Water"]
+
 class WesternEngine:
     """
     WesternEngine calculates Tropical zodiac placements, house systems,
-    and major aspects (conjunction, opposition, trine, square, sextile).
+    major aspects, and Chinese Zodiac / BaZi animal sign data.
     """
 
     ASPECTS = [
@@ -21,8 +34,8 @@ class WesternEngine:
             for j in range(i + 1, len(planet_names)):
                 p1 = planet_names[i]
                 p2 = planet_names[j]
-                lon1 = positions[p1]["longitude"]
-                lon2 = positions[p2]["longitude"]
+                lon1 = positions[p1].get("longitude", 0.0) if isinstance(positions[p1], dict) else 0.0
+                lon2 = positions[p2].get("longitude", 0.0) if isinstance(positions[p2], dict) else 0.0
 
                 diff = abs(lon1 - lon2)
                 if diff > 180:
@@ -37,3 +50,16 @@ class WesternEngine:
                             "orb": round(abs(diff - asp["angle"]), 2)
                         })
         return aspects_found
+
+    @classmethod
+    def calculate_chinese_zodiac(cls, year: int) -> Dict[str, str]:
+        """Calculates Chinese Zodiac Animal Sign and Fixed Element."""
+        offset = (year - 4) % 12
+        animal = CHINESE_ZODIAC_ANIMALS[offset]
+        elem_offset = ((year - 4) % 10) // 2
+        element = FIVE_ELEMENTS[elem_offset]
+        return {
+            "animal_sign": animal,
+            "element": element,
+            "description": f"{element} {animal}"
+        }

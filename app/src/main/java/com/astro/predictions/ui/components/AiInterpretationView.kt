@@ -24,6 +24,7 @@ fun AiInterpretationView(
     onInterpretDomain: (String) -> Unit
 ) {
     var selectedDomain by remember { mutableStateOf("CAREER") }
+    var customPrompt by remember { mutableStateOf("") }
     val domains = listOf(
         "CAREER", "FINANCE", "BUSINESS", "MARRIAGE", "RELATIONSHIP",
         "EDUCATION", "FAMILY", "CHILDREN", "PROPERTY", "TRAVEL",
@@ -37,7 +38,7 @@ fun AiInterpretationView(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text("AI Evidence Interpretation", color = Champagne, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        Text("✦ Gemini AI Domain Predictions & Chat Report", color = Champagne, fontSize = 20.sp, fontWeight = FontWeight.Bold)
 
         Card(
             shape = RoundedCornerShape(16.dp),
@@ -47,7 +48,7 @@ fun AiInterpretationView(
                 .border(1.dp, Champagne.copy(alpha = 0.3f), RoundedCornerShape(16.dp))
         ) {
             Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text("Select Domain to Synthesize", color = Champagne, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                Text("Select Domain for Gemini AI Prediction", color = Champagne, fontSize = 14.sp, fontWeight = FontWeight.Bold)
 
                 domains.chunked(2).forEach { rowDomains ->
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -62,12 +63,25 @@ fun AiInterpretationView(
                     }
                 }
 
+                OutlinedTextField(
+                    value = customPrompt,
+                    onValueChange = { customPrompt = it },
+                    label = { Text("Ask Gemini AI a question about your $selectedDomain domain...", color = MutedText, fontSize = 11.sp) },
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = Champagne,
+                        unfocusedBorderColor = Champagne.copy(alpha = 0.4f),
+                        focusedTextColor = Ivory,
+                        unfocusedTextColor = Ivory
+                    )
+                )
+
                 Button(
                     onClick = { onInterpretDomain(selectedDomain) },
                     modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(containerColor = Champagne)
                 ) {
-                    Text("Interpret Domain Evidence ($selectedDomain)", color = Color.Black, fontWeight = FontWeight.Bold)
+                    Text("Generate Gemini AI Predictions ($selectedDomain)", color = Color.Black, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -84,7 +98,7 @@ fun AiInterpretationView(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         CircularProgressIndicator(color = Champagne, modifier = Modifier.size(24.dp))
-                        Text("Synthesizing Parashari evidence via AI...", color = Ivory)
+                        Text("Synthesizing detailed predictions via Gemini AI...", color = Ivory)
                     }
                 }
             }
@@ -95,8 +109,10 @@ fun AiInterpretationView(
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text("Interpretation for ${aiState.domain}", color = Champagne, fontSize = 16.sp, fontWeight = FontWeight.Bold)
-                        Text("Validation Status: ${aiState.validationStatus}", color = MutedText, fontSize = 10.sp)
+                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("Gemini AI Report: ${aiState.domain}", color = Champagne, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                            Text("Status: ${aiState.validationStatus}", color = Champagne.copy(alpha = 0.8f), fontSize = 11.sp)
+                        }
                         Divider(color = Champagne.copy(alpha = 0.2f))
                         Text(aiState.interpretation, color = Ivory, fontSize = 13.sp, lineHeight = 20.sp)
                     }

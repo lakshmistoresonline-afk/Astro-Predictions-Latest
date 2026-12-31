@@ -24,9 +24,11 @@ try:
     REPORTLAB_AVAILABLE = True
 except ImportError:
     REPORTLAB_AVAILABLE = False
+    canvas = None
 
+canvas_parent = canvas.Canvas if REPORTLAB_AVAILABLE else object
 
-class NumberedCanvas(canvas.Canvas):
+class NumberedCanvas(canvas_parent):
     """Two-pass ReportLab Canvas generating running headers and 'Page X of Y' footers."""
 
     def __init__(self, *args, **kwargs):

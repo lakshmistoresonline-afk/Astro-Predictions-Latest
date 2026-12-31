@@ -156,13 +156,19 @@ class ObservedChartEvidence(BaseModel):
     timing_windows: List[TimingWindow] = Field(default_factory=list)
 
 class DomainPredictionEvidence(BaseModel):
-    """Structured deterministic evidence package for a single prediction domain."""
+    """Structured evidence package, AI detailed prediction, and personalized remedies for a domain."""
     rule_definition: DomainRuleDefinition
     observed_evidence: ObservedChartEvidence
     evidence_status: str = Field(description="AVAILABLE or UNAVAILABLE")
     evidence_strength_class: Optional[str] = Field(default=None, description="HIGH, MODERATE, or None")
     domain_favorability_score: float = Field(default=75.0, description="Quantitative favorability score [0.0, 100.0]")
     traditional_metadata: Dict[str, str]
+    ai_prediction: Optional[str] = Field(default=None, description="Maximum-detail domain prediction generated via Gemini AI")
+    poojas: List[str] = Field(default_factory=list, description="Recommended Vedic Poojas & Homas")
+    beeja_mantras: List[Dict[str, str]] = Field(default_factory=list, description="Beeja Mantras, Stotras, and daily chanting counts")
+    vratas: List[str] = Field(default_factory=list, description="Recommended fasting days & Vratas")
+    gemstones: List[Dict[str, str]] = Field(default_factory=list, description="Prescribed gemstones, metal, and finger")
+    charities: List[str] = Field(default_factory=list, description="Charitable donation guidance (Dana)")
 
 class ComprehensivePredictionPackage(BaseModel):
     """Complete prediction package containing evidence for all 14 domains."""
