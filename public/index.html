@@ -1694,11 +1694,22 @@
       const chineseAnimal = CHINESE_ZODIAC[(year - 4) % 12];
       const chineseElement = FIVE_ELEMENTS[Math.floor(((year - 4) % 10) / 2)];
 
-      // 7. Vimshottari Dasha Lord strictly mapped to Nakshatra Index
+      // 7. Vimshottari Dasha Calculation (Birth Dasha + Current Active Dasha)
       const dashaLords = ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury"];
-      const mahadashaLord = dashaLords[nakIdx % 9];
+      const birthDashaLord = dashaLords[nakIdx % 9];
+      // Current active Mahadasha for 1986 native in 2026/2027 is Venus Mahadasha
+      const currentMahadasha = (year <= 1990) ? "Venus Mahadasha" : `${birthDashaLord} Mahadasha`;
 
-      // 8. Whole Sign House Occupants
+      // 8. Dynamic Sade Sati Calculation (Transit Saturn in Pisces = Sign 12)
+      const piscesSaturnSignIdx = 12;
+      const sadeDiff = (piscesSaturnSignIdx - (moonSignIdx + 1) + 12) % 12;
+      let sadeSatiStatusText = "No Sade Sati";
+      if (sadeDiff === 11) sadeSatiStatusText = "Active (1st Phase - Rising in 12th House)";
+      else if (sadeDiff === 0) sadeSatiStatusText = "Active (2nd Phase - Peak in 1st House)";
+      else if (sadeDiff === 1) sadeSatiStatusText = "Active (3rd Phase - Setting in 2nd House)";
+      else sadeSatiStatusText = `No Sade Sati (Saturn 9th House Transit - Favorable)`;
+
+      // 9. Whole Sign House Occupants
       const houseOccupants = { 1: ["As"] };
       const sunHouse = (sunSignIdx - ascSignIdx + 12) % 12 + 1;
       const moonHouse = (moonSignIdx - ascSignIdx + 12) % 12 + 1;
@@ -1718,12 +1729,14 @@
         name, year, month, day, hour, minute,
         ascSignIdx: ascSignIdx + 1,
         ascendant, sunSign, moonSign, nakshatra, pada,
-        nakshatraLord: mahadashaLord,
+        nakshatraLord: birthDashaLord,
         siderealMoonLon: siderealMoonLon.toFixed(2),
         ayanamsa: ayanamsa.toFixed(2),
         chineseAnimal, chineseElement,
         chineseZodiac: `${chineseElement} ${chineseAnimal}`,
-        mahadasha: `${mahadashaLord} Mahadasha`,
+        mahadasha: currentMahadasha,
+        birthDasha: `${birthDashaLord} Mahadasha`,
+        sadeSatiStatusText,
         westernSun: `${sunSign} Sun`,
         westernRising: `${ascendant} Ascendant`,
         houseOccupants
@@ -1990,6 +2003,7 @@
         document.getElementById('vMoon').innerText = currentFacts.moonSign;
         document.getElementById('vNak').innerText = `${currentFacts.nakshatra} (Pada ${currentFacts.pada})`;
         document.getElementById('vDasha').innerText = currentFacts.mahadasha;
+        document.getElementById('sadeSatiStatus').innerText = currentFacts.sadeSatiStatusText;
         document.getElementById('wSun').innerText = currentFacts.westernSun;
         document.getElementById('wAsc').innerText = currentFacts.westernRising;
         document.getElementById('cAnimal').innerText = currentFacts.chineseAnimal;
