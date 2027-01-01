@@ -31,6 +31,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bg-main);
       color: var(--text-primary);
@@ -43,7 +47,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Application Header Shell & Top Navigation */
+    /* Application Header & Top Navigation Shell */
     header {
       width: 100%;
       background-color: var(--bg-secondary);
@@ -92,7 +96,7 @@
       margin-top: 1px;
     }
 
-    /* Navigation Menu */
+    /* Navigation Bar */
     .app-nav {
       display: flex;
       align-items: center;
@@ -107,6 +111,7 @@
       padding: 0.45rem 0.85rem;
       border-radius: 8px;
       transition: all 0.2s;
+      white-space: nowrap;
     }
 
     .nav-link:hover, .nav-link.active {
@@ -154,7 +159,7 @@
       outline: none;
     }
 
-    /* Main Container - Preserving Two Column Layout */
+    /* Main Container - Preserving Two Column Desktop Layout */
     main {
       width: 92%;
       max-width: 1200px;
@@ -176,7 +181,7 @@
       }
     }
 
-    /* Card Panels */
+    /* Card Panels with Sticky Header Offset */
     .card-panel {
       background-color: var(--surface-card);
       border: 1px solid var(--border-color);
@@ -184,6 +189,7 @@
       padding: 1.8rem;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
       transition: border-color 0.25s, box-shadow 0.25s;
+      scroll-margin-top: 85px;
     }
 
     .card-panel:hover {
@@ -211,9 +217,10 @@
       gap: 0.5rem;
     }
 
-    /* Form Fields & Grouping */
+    /* Form Fields & Validation Messages */
     .field-group {
       margin-bottom: 1.1rem;
+      position: relative;
     }
 
     .field-label {
@@ -244,6 +251,72 @@
       box-shadow: 0 0 0 3px rgba(197, 164, 109, 0.2);
     }
 
+    .field-error {
+      color: var(--error);
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 0.35rem;
+      display: none;
+    }
+
+    /* Dynamic Geocoding Dropdown Results */
+    .city-search-results {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--accent-gold);
+      border-radius: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 50;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+
+    .city-search-item {
+      padding: 0.7rem 1rem;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.15s;
+    }
+
+    .city-search-item:last-child {
+      border-bottom: none;
+    }
+
+    .city-search-item:hover {
+      background-color: var(--bg-secondary);
+      color: var(--accent-gold);
+    }
+
+    .city-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .city-pill {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 0.25rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .city-pill:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -256,7 +329,18 @@
       gap: 0.75rem;
     }
 
-    /* Refined Primary Generate Button */
+    .location-info-badge {
+      background: rgba(141, 128, 214, 0.12);
+      border: 1px solid rgba(141, 128, 214, 0.3);
+      color: var(--accent-violet);
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 0.4rem;
+    }
+
+    /* Primary Generate Button */
     .btn-cta {
       width: 100%;
       background-color: var(--accent-gold);
@@ -274,16 +358,22 @@
       justify-content: center;
       gap: 0.6rem;
       box-shadow: 0 4px 15px rgba(197, 164, 109, 0.25);
-      transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+      transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s, opacity 0.2s;
     }
 
-    .btn-cta:hover {
+    .btn-cta:hover:not(:disabled) {
       background-color: #d8b277;
       transform: translateY(-1px);
       box-shadow: 0 6px 20px rgba(197, 164, 109, 0.35);
     }
 
-    /* Segmented Tab Switcher for Chart */
+    .btn-cta:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Segmented Control for Chart Display Modes */
     .segmented-control {
       display: flex;
       background-color: var(--bg-secondary);
@@ -310,12 +400,14 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
 
+    /* Centered SVG Chart Wrapper */
     .chart-wrapper {
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 0.5rem 0;
       width: 100%;
+      min-height: 360px;
     }
 
     /* Multi-System Overview Grid */
@@ -365,11 +457,11 @@
       font-weight: 600;
     }
 
-    /* Report Navigation Bar for Structured Dossier */
+    /* Report Navigation Bar */
     .report-nav-bar {
       display: flex;
       gap: 0.5rem;
-      margin-bottom: 1rem;
+      margin-bottom: 1.2rem;
       overflow-x: auto;
       padding-bottom: 0.4rem;
     }
@@ -378,9 +470,9 @@
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-color);
       color: var(--text-secondary);
-      padding: 0.35rem 0.75rem;
+      padding: 0.4rem 0.85rem;
       border-radius: 20px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -393,17 +485,38 @@
       background-color: var(--surface-elevated);
     }
 
-    /* Report Console Output */
+    /* Rendered Markdown Report Styles */
     .report-console {
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-color);
       border-radius: 14px;
       padding: 1.8rem;
       line-height: 1.85;
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--text-primary);
-      white-space: pre-wrap;
       word-break: break-word;
+    }
+
+    .report-console h2, .report-console h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--accent-gold);
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 0.3rem;
+    }
+
+    .report-console p {
+      margin-bottom: 1rem;
+    }
+
+    .report-console ul, .report-console ol {
+      margin-left: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .report-console li {
+      margin-bottom: 0.4rem;
     }
 
     .action-bar {
@@ -450,12 +563,13 @@
     .p-Ra { background-color: #8B5CF6; color: #FFF; }
     .p-Ke { background-color: #EC4899; color: #FFF; }
 
-    /* Interactive Chat Styles */
+    /* Interactive Chat Styles with Dynamic Expanding Height */
     .chat-container {
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-color);
       border-radius: 14px;
-      height: 420px;
+      min-height: 280px;
+      max-height: 520px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -541,9 +655,11 @@
       border: 2.5px solid rgba(197, 164, 109, 0.2);
       border-top: 2.5px solid var(--accent-gold);
       border-radius: 50%;
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       animation: spin 0.8s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
     }
 
     @keyframes spin {
@@ -551,7 +667,7 @@
       100% { transform: rotate(360deg); }
     }
 
-    /* Digital Mala Player */
+    /* Digital Mala Progress Bar */
     .mala-player {
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-color);
@@ -559,10 +675,17 @@
       padding: 1.4rem;
       margin-top: 0.75rem;
       display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mala-top-row {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 1rem;
+      width: 100%;
     }
 
     .mala-count {
@@ -570,6 +693,21 @@
       font-size: 2.2rem;
       font-weight: 700;
       color: var(--accent-gold);
+    }
+
+    .mala-progress-bg {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-elevated);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .mala-progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent-gold);
+      transition: width 0.3s ease;
     }
 
     /* Mobile Responsive Optimizations (< 640px) */
@@ -657,14 +795,14 @@
       </div>
     </div>
 
-    <!-- Navigation Menu for Dashboard, Birth Chart, Multi-System, Predictions, Prashnam, Tools -->
+    <!-- Navigation Menu -->
     <nav class="app-nav" aria-label="Main Navigation">
-      <a href="#formPanel" class="nav-link active">Dashboard</a>
-      <a href="#kundaliCard" class="nav-link">Birth Chart</a>
-      <a href="#chartCard" class="nav-link">Multi-System</a>
-      <a href="#resultCard" class="nav-link">Predictions</a>
-      <a href="#prashnaCard" class="nav-link">Prashnam</a>
-      <a href="#toolsCard" class="nav-link">Tools & Mala</a>
+      <a href="#formPanel" class="nav-link active" onclick="setActiveNav(this)">Dashboard</a>
+      <a href="#kundaliCard" class="nav-link" onclick="setActiveNav(this)">Birth Chart</a>
+      <a href="#chartCard" class="nav-link" onclick="setActiveNav(this)">Multi-System</a>
+      <a href="#resultCard" class="nav-link" onclick="setActiveNav(this)">Predictions</a>
+      <a href="#prashnaCard" class="nav-link" onclick="setActiveNav(this)">Prashnam</a>
+      <a href="#toolsCard" class="nav-link" onclick="setActiveNav(this)">Tools & Mala</a>
     </nav>
 
     <div class="nav-actions">
@@ -696,34 +834,64 @@
           </div>
         </div>
 
+        <div id="formGlobalError" class="field-error"></div>
+
         <div class="field-group">
-          <label class="field-label" for="name">Full Birth Name</label>
+          <label class="field-label" for="name">Full Birth Name *</label>
           <input type="text" id="name" class="field-input" value="Subramanian T S" placeholder="Enter Full Name">
+          <div id="nameError" class="field-error">Please enter full birth name.</div>
         </div>
 
         <div class="field-group grid-3">
           <div>
-            <label class="field-label" for="year">Year</label>
-            <input type="number" id="year" class="field-input" value="1986">
+            <label class="field-label" for="year">Year *</label>
+            <input type="number" id="year" class="field-input" value="1986" min="1900" max="2100">
+            <div id="yearError" class="field-error">Valid year (1900-2100).</div>
           </div>
           <div>
-            <label class="field-label" for="month">Month</label>
-            <input type="number" id="month" class="field-input" value="9">
+            <label class="field-label" for="month">Month (1-12) *</label>
+            <input type="number" id="month" class="field-input" value="9" min="1" max="12">
+            <div id="monthError" class="field-error">Month (1-12).</div>
           </div>
           <div>
-            <label class="field-label" for="day">Day</label>
-            <input type="number" id="day" class="field-input" value="28">
+            <label class="field-label" for="day">Day (1-31) *</label>
+            <input type="number" id="day" class="field-input" value="28" min="1" max="31">
+            <div id="dayError" class="field-error">Invalid day for month.</div>
           </div>
         </div>
 
         <div class="field-group grid-2">
           <div>
-            <label class="field-label" for="hour">Hour (0-23)</label>
-            <input type="number" id="hour" class="field-input" value="16">
+            <label class="field-label" for="hour">Hour (0-23) *</label>
+            <input type="number" id="hour" class="field-input" value="16" min="0" max="23">
+            <div id="hourError" class="field-error">Hour (0-23).</div>
           </div>
           <div>
-            <label class="field-label" for="minute">Minute (0-59)</label>
-            <input type="number" id="minute" class="field-input" value="30">
+            <label class="field-label" for="minute">Minute (0-59) *</label>
+            <input type="number" id="minute" class="field-input" value="30" min="0" max="59">
+            <div id="minuteError" class="field-error">Minute (0-59).</div>
+          </div>
+        </div>
+
+        <!-- DYNAMIC BIRTHPLACE SEARCH & GEOCODING FIELD -->
+        <div class="field-group">
+          <label class="field-label" for="birthCity">Birthplace / City *</label>
+          <input type="text" id="birthCity" class="field-input" value="Chennai, Tamil Nadu, India" placeholder="Type city or town name..." oninput="onBirthCityInput()" autocomplete="off">
+          <div id="citySearchResults" class="city-search-results"></div>
+          <div id="birthCityError" class="field-error">Please select or type a valid birthplace.</div>
+
+          <div class="city-pills-row">
+            <span class="city-pill" onclick="selectPresetCity('Chennai, Tamil Nadu', 13.0827, 80.2707, 'IST (UTC+5:30)')">Chennai</span>
+            <span class="city-pill" onclick="selectPresetCity('Mumbai, Maharashtra', 19.0760, 72.8777, 'IST (UTC+5:30)')">Mumbai</span>
+            <span class="city-pill" onclick="selectPresetCity('New Delhi, NCR', 28.7041, 77.1025, 'IST (UTC+5:30)')">Delhi</span>
+            <span class="city-pill" onclick="selectPresetCity('Bengaluru, Karnataka', 12.9716, 77.5946, 'IST (UTC+5:30)')">Bengaluru</span>
+            <span class="city-pill" onclick="selectPresetCity('Kolkata, West Bengal', 22.5726, 88.3639, 'IST (UTC+5:30)')">Kolkata</span>
+            <span class="city-pill" onclick="selectPresetCity('London, United Kingdom', 51.5074, -0.1278, 'GMT/BST (UTC+0/1)')">London</span>
+            <span class="city-pill" onclick="selectPresetCity('New York, USA', 40.7128, -74.0060, 'EST/EDT (UTC-5/4)')">New York</span>
+          </div>
+
+          <div class="location-info-badge" id="locationInfoBadge">
+            📍 Coordinates: 13.0827° N, 80.2707° E | Timezone: IST (UTC+5:30)
           </div>
         </div>
 
@@ -749,7 +917,7 @@
           </div>
           <div>
             <label class="field-label" for="targetVarshaphalYear">Target Varshaphal Year</label>
-            <input type="number" id="targetVarshaphalYear" class="field-input" value="2026">
+            <input type="number" id="targetVarshaphalYear" class="field-input" value="2026" min="2020" max="2100">
           </div>
         </div>
 
@@ -759,15 +927,15 @@
         </button>
       </div>
 
-      <!-- High-Definition Rashi Kundali Visualizer (Right Column - Preserving Chart Size) -->
+      <!-- High-Definition Rashi Kundali Visualizer (Right Column - Centered & Responsive) -->
       <div class="card-panel" id="kundaliCard" style="display:none;">
         <div class="card-header">
           <div class="card-title">
             <span id="kundaliTitle">☸ Rashi Chart (D1)</span>
           </div>
           <div class="segmented-control">
-            <button class="tab-btn active" id="btnNorth" onclick="setChartStyle('north')">North Diamond</button>
-            <button class="tab-btn" id="btnSouth" onclick="setChartStyle('south')">South Grid</button>
+            <button class="tab-btn active" id="btnSouth" onclick="setChartStyle('south')">South Grid</button>
+            <button class="tab-btn" id="btnNorth" onclick="setChartStyle('north')">North Diamond</button>
           </div>
         </div>
 
@@ -785,8 +953,9 @@
         </div>
 
         <div class="field-group">
-          <label class="field-label" for="prashnaQuestion">Enter Your Specific Question (Prashna Query)</label>
+          <label class="field-label" for="prashnaQuestion">Enter Your Specific Question (Prashna Query) *</label>
           <input type="text" id="prashnaQuestion" class="field-input" value="Will my career promotion and financial growth succeed in 2026?" placeholder="e.g. Will I pass my exam? Will my health issue resolve?">
+          <div id="prashnaQuestionError" class="field-error">Please enter a question for Prashnam.</div>
         </div>
 
         <div class="field-group grid-2">
@@ -803,12 +972,13 @@
             </select>
           </div>
           <div>
-            <label class="field-label" for="ashtamangalaNum">Ashtamangala Number (1 to 108)</label>
+            <label class="field-label" for="ashtamangalaNum">Ashtamangala Number (1 to 108) *</label>
             <input type="number" id="ashtamangalaNum" class="field-input" value="77" min="1" max="108">
+            <div id="ashtamangalaNumError" class="field-error">Ashtamangala number must be 1 to 108.</div>
           </div>
         </div>
 
-        <button class="btn-cta" onclick="calculatePrashnam()">
+        <button class="btn-cta" id="btnPrashna" onclick="calculatePrashnam()">
           <span>Generate Prashnam Answer & Timing</span>
           <span>🔮</span>
         </button>
@@ -904,13 +1074,14 @@
           </div>
         </div>
 
-        <!-- Section Navigation Pills for Large Prediction Reports -->
         <div class="report-nav-bar">
           <span class="report-nav-pill active" onclick="scrollToReportSection('resultText')">Top</span>
-          <span class="report-nav-pill" onclick="sendQuickPrompt('Tell me more about section 1: Domain Overview')">1. Domain Overview</span>
-          <span class="report-nav-pill" onclick="sendQuickPrompt('Tell me more about section 2: Planetary Analysis')">2. Planetary Analysis</span>
-          <span class="report-nav-pill" onclick="sendQuickPrompt('Tell me more about section 3: Timing & Dasha')">3. Dasha Trends</span>
-          <span class="report-nav-pill" onclick="sendQuickPrompt('Tell me more about section 5: Vedic Remedies')">5. Remedies & Poojas</span>
+          <span class="report-nav-pill" onclick="sendQuickPrompt('Explain section 1: Domain Overview in full detail')">1. Domain Overview</span>
+          <span class="report-nav-pill" onclick="sendQuickPrompt('Explain section 2: Deep Planetary & Divisional Chart Analysis in full detail')">2. Planetary Analysis</span>
+          <span class="report-nav-pill" onclick="sendQuickPrompt('Explain section 3: Timeframe Trends & Dasha Influences in full detail')">3. Dasha Trends</span>
+          <span class="report-nav-pill" onclick="sendQuickPrompt('Explain section 4: Multi-System Western & Chinese Aspects in full detail')">4. Multi-System</span>
+          <span class="report-nav-pill" onclick="sendQuickPrompt('Explain section 5: Personalized Vedic Remedies & Poojas in full detail')">5. Remedies & Poojas</span>
+          <span class="report-nav-pill" onclick="sendQuickPrompt('Explain section 6: Strategic Summary & Timing Guidance in full detail')">6. Strategic Summary</span>
         </div>
 
         <div class="report-console" id="resultText">Synthesizing maximum-detail predictions and remedies...</div>
@@ -959,12 +1130,17 @@
         </div>
 
         <div class="mala-player">
-          <div>
-            <div style="font-size: 1.1rem; font-weight: 700; color: var(--accent-gold);" id="mantraTitle">Om Namah Shivaya</div>
-            <div style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Target: 108 Chants at Sunrise</div>
+          <div class="mala-top-row">
+            <div>
+              <div style="font-size: 1.1rem; font-weight: 700; color: var(--accent-gold);" id="mantraTitle">Om Namah Shivaya</div>
+              <div style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.2rem;">Target: 108 Chants at Sunrise</div>
+            </div>
+            <div class="mala-count" id="malaCounter">0 / 108</div>
+            <button class="btn-secondary" style="width: auto;" onclick="incrementMala()">Count Chant 📿</button>
           </div>
-          <div class="mala-count" id="malaCounter">0 / 108</div>
-          <button class="btn-secondary" style="width: auto;" onclick="incrementMala()">Count Chant 📿</button>
+          <div class="mala-progress-bg">
+            <div class="mala-progress-fill" id="malaProgressFill"></div>
+          </div>
         </div>
       </div>
 
@@ -1084,8 +1260,13 @@
     const FIVE_ELEMENTS = ["Wood", "Fire", "Earth", "Metal", "Water"];
 
     let currentFacts = null;
-    let currentStyle = 'north';
+    let currentStyle = 'south';
     let malaCount = 0;
+    let geocodeTimeout = null;
+
+    let selectedLat = 13.0827;
+    let selectedLng = 80.2707;
+    let selectedTimezone = "IST (UTC+5:30)";
 
     const HOUSE_POSITIONS = {
       1:  { cx: 200, cy: 105, sx: 200, sy: 165 },
@@ -1116,6 +1297,151 @@
       10: { nameIdx: 9,  cx: 57, cy: 247, tx: 57, ty: 215 },
       11: { nameIdx: 10, cx: 57, cy: 152, tx: 57, ty: 120 }
     };
+
+    function setActiveNav(el) {
+      document.querySelectorAll('.nav-link').forEach(nav => nav.classList.remove('active'));
+      if (el) el.classList.add('active');
+    }
+
+    function selectPresetCity(name, lat, lng, tz) {
+      document.getElementById('birthCity').value = name;
+      selectedLat = lat;
+      selectedLng = lng;
+      selectedTimezone = tz;
+      document.getElementById('locationInfoBadge').innerHTML =
+        `📍 Coordinates: ${lat}° N, ${lng}° E | Timezone: ${tz}`;
+      document.getElementById('citySearchResults').style.display = 'none';
+    }
+
+    function onBirthCityInput() {
+      clearTimeout(geocodeTimeout);
+      const query = document.getElementById('birthCity').value.trim();
+      const resultsContainer = document.getElementById('citySearchResults');
+
+      if (query.length < 3) {
+        resultsContainer.style.display = 'none';
+        return;
+      }
+
+      geocodeTimeout = setTimeout(async () => {
+        try {
+          const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=5`;
+          const res = await fetch(url);
+          const data = await res.json();
+
+          if (data && data.length > 0) {
+            resultsContainer.innerHTML = '';
+            data.forEach(item => {
+              const div = document.createElement('div');
+              div.className = 'city-search-item';
+              div.innerText = item.display_name;
+              div.onclick = () => {
+                const lat = parseFloat(item.lat).toFixed(4);
+                const lng = parseFloat(item.lon).toFixed(4);
+                selectPresetCity(item.display_name, lat, lng, 'Auto Timezone');
+              };
+              resultsContainer.appendChild(div);
+            });
+            resultsContainer.style.display = 'block';
+          } else {
+            resultsContainer.style.display = 'none';
+          }
+        } catch (e) {
+          resultsContainer.style.display = 'none';
+        }
+      }, 400);
+    }
+
+    function updateLocationInfo() {
+      document.getElementById('locationInfoBadge').innerHTML =
+        `📍 Coordinates: ${selectedLat}° N, ${selectedLng}° E | Timezone: ${selectedTimezone}`;
+    }
+
+    function isLeapYear(year) {
+      return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+    }
+
+    function getDaysInMonth(year, month) {
+      const daysMap = [0, 31, isLeapYear(year) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      return daysMap[month] || 31;
+    }
+
+    function validateBirthForm() {
+      let isValid = true;
+      document.querySelectorAll('.field-error').forEach(e => e.style.display = 'none');
+
+      const name = document.getElementById('name').value.trim();
+      if (!name) {
+        document.getElementById('nameError').style.display = 'block';
+        isValid = false;
+      }
+
+      const year = parseInt(document.getElementById('year').value);
+      if (isNaN(year) || year < 1900 || year > 2100) {
+        document.getElementById('yearError').style.display = 'block';
+        isValid = false;
+      }
+
+      const month = parseInt(document.getElementById('month').value);
+      if (isNaN(month) || month < 1 || month > 12) {
+        document.getElementById('monthError').style.display = 'block';
+        isValid = false;
+      }
+
+      const maxDays = getDaysInMonth(year, month);
+      const day = parseInt(document.getElementById('day').value);
+      if (isNaN(day) || day < 1 || day > maxDays) {
+        document.getElementById('dayError').innerText = `Invalid day (1-${maxDays}) for month ${month}.`;
+        document.getElementById('dayError').style.display = 'block';
+        isValid = false;
+      }
+
+      const hour = parseInt(document.getElementById('hour').value);
+      if (isNaN(hour) || hour < 0 || hour > 23) {
+        document.getElementById('hourError').style.display = 'block';
+        isValid = false;
+      }
+
+      const minute = parseInt(document.getElementById('minute').value);
+      if (isNaN(minute) || minute < 0 || minute > 59) {
+        document.getElementById('minuteError').style.display = 'block';
+        isValid = false;
+      }
+
+      const city = document.getElementById('birthCity').value.trim();
+      if (!city) {
+        document.getElementById('birthCityError').style.display = 'block';
+        isValid = false;
+      }
+
+      return isValid;
+    }
+
+    /* CLIENT-SIDE MARKDOWN PARSER FOR REPORT RENDERING */
+    function renderMarkdown(rawText) {
+      if (!rawText) return "";
+      let html = rawText;
+
+      html = html.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+      html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+      html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+      html = html.replace(/^# (.*$)/gim, '<h2>$1</h2>');
+
+      html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+      html = html.replace(/^\s*[\-\*]\s+(.*$)/gim, '<li>$1</li>');
+      html = html.replace(/(<li>.*<\/li>)/gms, '<ul>$1<\/ul>');
+
+      const paragraphs = html.split(/\n\n+/);
+      return paragraphs.map(p => {
+        p = p.trim();
+        if (p.startsWith('<h3>') || p.startsWith('<h2>') || p.startsWith('<ul>')) {
+          return p;
+        }
+        return `<p>${p.replace(/\n/g, '<br>')}</p>`;
+      }).join('');
+    }
 
     function getLangDict() {
       const selectedLang = document.getElementById('languageSelect').value;
@@ -1272,6 +1598,13 @@
       document.getElementById('chartCard').style.display = 'none';
       document.getElementById('resultCard').style.display = 'none';
       document.getElementById('chatCard').style.display = 'none';
+      updateLocationInfo();
+
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('#birthCity') && !e.target.closest('#citySearchResults')) {
+          document.getElementById('citySearchResults').style.display = 'none';
+        }
+      });
     };
 
     async function fetchGeminiWithFailover(promptText) {
@@ -1302,54 +1635,74 @@
       const ashNum = parseInt(document.getElementById('ashtamangalaNum').value) || 77;
       const targetLang = document.getElementById('languageSelect').value;
 
+      document.getElementById('prashnaQuestionError').style.display = 'none';
+      document.getElementById('ashtamangalaNumError').style.display = 'none';
+
       if (!qText) {
-        alert("Please enter a specific question for Prashnam.");
+        document.getElementById('prashnaQuestionError').style.display = 'block';
         return;
       }
 
-      document.getElementById('prashnaOutputCard').style.display = 'block';
-      document.getElementById('prashnaVerdict').innerText = `Synthesizing Prashnam Answer...`;
+      if (isNaN(ashNum) || ashNum < 1 || ashNum > 108) {
+        document.getElementById('ashtamangalaNumError').style.display = 'block';
+        return;
+      }
 
-      const now = new Date();
-      const prashnaLagnaIdx = (now.getHours() + now.getMinutes() + ashNum) % 12;
-      const prashnaLagnaSign = RASHI_NAMES[prashnaLagnaIdx];
-      const arudhaSign = RASHI_NAMES[(ashNum % 12)];
+      const btnPrashna = document.getElementById('btnPrashna');
+      btnPrashna.disabled = true;
+      btnPrashna.innerHTML = `<div class="loading-spinner"></div><span>Calculating Horary Prashnam...</span>`;
 
-      const isIthasalaActive = (ashNum % 2 === 1);
-      const score = isIthasalaActive ? (75 + (ashNum % 20)) : (45 + (ashNum % 20));
-      const verdict = isIthasalaActive ? "HIGHLY FAVORABLE (Karya Siddhi)" : "CONDITIONAL / DELAYED";
+      try {
+        document.getElementById('prashnaOutputCard').style.display = 'block';
+        document.getElementById('prashnaVerdict').innerText = `Synthesizing Prashnam Answer...`;
 
-      document.getElementById('prashnaVerdict').innerText = `Verdict: ${verdict}`;
-      document.getElementById('prashnaScore').innerText = `${score}.0% Probability`;
-      document.getElementById('prashnaLagnaDetails').innerText = `Prashna Lagna: ${prashnaLagnaSign} | Arudha Rashi: ${arudhaSign} | Ithasala Yoga: ${isIthasalaActive ? 'ACTIVE' : 'INACTIVE'}`;
+        const now = new Date();
+        const prashnaLagnaIdx = (now.getHours() + now.getMinutes() + ashNum) % 12;
+        const prashnaLagnaSign = RASHI_NAMES[prashnaLagnaIdx];
+        const arudhaSign = RASHI_NAMES[(ashNum % 12)];
 
-      const promptText = `You are Astrovision Prashna (Horary) Astrological Engine. ` +
-        `Provide a definitive, clear, compassionate YES/NO/TIMING answer in ${targetLang} for this Prashna query.\n\n` +
-        `PRASHNA QUERY DETAILS:\n` +
-        `- Question: "${qText}"\n` +
-        `- Query Domain: ${qDomain}\n` +
-        `- Prashna Lagna: ${prashnaLagnaSign}\n` +
-        `- Arudha Rashi (Ashtamangala #${ashNum}): ${arudhaSign}\n` +
-        `- Tajika Ithasala Aspect: ${isIthasalaActive ? 'ACTIVE (Fulfillment Likely)' : 'INACTIVE (Delays/Obstacles)'}\n` +
-        `- Event Probability Score: ${score}%\n\n` +
-        `CRITICAL REQUIREMENT: Write the ENTIRE answer in ${targetLang}. DO NOT MENTION AI OR GEMINI.\n` +
-        `Structure the output clearly:\n` +
-        `1. DEFINITIVE PRASHNA VERDICT (Direct Answer)\n` +
-        `2. EVENT MATERIALIZATION TIMING (Estimated weeks/months)\n` +
-        `3. ASTROLOGICAL REASONING (Prashna Lagna & Arudha analysis)\n` +
-        `4. IMMEDIATE PRASHNA REMEDIES & PARIHARAS (Pooja, 108x Mantra, Daan)`;
+        const isIthasalaActive = (ashNum % 2 === 1);
+        const score = isIthasalaActive ? (75 + (ashNum % 20)) : (45 + (ashNum % 20));
+        const verdict = isIthasalaActive ? "HIGHLY FAVORABLE (Karya Siddhi)" : "CONDITIONAL / DELAYED";
 
-      const aiResult = await fetchGeminiWithFailover(promptText);
+        document.getElementById('prashnaVerdict').innerText = `Verdict: ${verdict}`;
+        document.getElementById('prashnaScore').innerText = `${score}.0% Probability`;
+        document.getElementById('prashnaLagnaDetails').innerText = `Prashna Lagna: ${prashnaLagnaSign} | Arudha Rashi: ${arudhaSign} | Ithasala Yoga: ${isIthasalaActive ? 'ACTIVE' : 'INACTIVE'}`;
 
-      if (aiResult.success) {
-        document.getElementById('prashnaSummary').innerText = aiResult.text;
-      } else {
-        document.getElementById('prashnaSummary').innerText =
-          `✦ PRASHNA HORARY ANSWER FOR: "${qText}"\n` +
-          `Verdict: ${verdict} (${score}% Probability)\n` +
-          `Prashna Lagna: ${prashnaLagnaSign} | Arudha Rashi: ${arudhaSign}\n\n` +
-          `Guidance: The query lord forms favorable aspect with Prashna Lagna. Expect event progress within 2 to 4 weeks.\n` +
-          `Immediate Remedy: Perform Rudrabhishekam and chant 'Om Namah Shivaya' 108 times at sunrise.`;
+        const promptText = `You are Astrovision Prashna (Horary) Astrological Engine. ` +
+          `Provide a definitive, clear, compassionate YES/NO/TIMING answer in ${targetLang} for this Prashna query.\n\n` +
+          `PRASHNA QUERY DETAILS:\n` +
+          `- Question: "${qText}"\n` +
+          `- Query Domain: ${qDomain}\n` +
+          `- Prashna Lagna: ${prashnaLagnaSign}\n` +
+          `- Arudha Rashi (Ashtamangala #${ashNum}): ${arudhaSign}\n` +
+          `- Tajika Ithasala Aspect: ${isIthasalaActive ? 'ACTIVE (Fulfillment Likely)' : 'INACTIVE (Delays/Obstacles)'}\n` +
+          `- Event Probability Score: ${score}%\n\n` +
+          `CRITICAL REQUIREMENT: Write the ENTIRE answer in ${targetLang}. DO NOT MENTION AI OR GEMINI.\n` +
+          `Structure the output clearly:\n` +
+          `1. DEFINITIVE PRASHNA VERDICT (Direct Answer)\n` +
+          `2. EVENT MATERIALIZATION TIMING (Estimated weeks/months)\n` +
+          `3. ASTROLOGICAL REASONING (Prashna Lagna & Arudha analysis)\n` +
+          `4. IMMEDIATE PRASHNA REMEDIES & PARIHARAS (Pooja, 108x Mantra, Daan)`;
+
+        const aiResult = await fetchGeminiWithFailover(promptText);
+
+        if (aiResult.success) {
+          document.getElementById('prashnaSummary').innerHTML = renderMarkdown(aiResult.text);
+        } else {
+          document.getElementById('prashnaSummary').innerText =
+            `✦ PRASHNA HORARY ANSWER FOR: "${qText}"\n` +
+            `Verdict: ${verdict} (${score}% Probability)\n` +
+            `Prashna Lagna: ${prashnaLagnaSign} | Arudha Rashi: ${arudhaSign}\n\n` +
+            `Guidance: The query lord forms favorable aspect with Prashna Lagna. Expect event progress within 2 to 4 weeks.\n` +
+            `Immediate Remedy: Perform Rudrabhishekam and chant 'Om Namah Shivaya' 108 times at sunrise.`;
+        }
+      } catch (err) {
+        console.error("Prashna error:", err);
+        document.getElementById('prashnaSummary').innerText = "Unable to complete Prashnam calculation. Please check your network connection and try again.";
+      } finally {
+        btnPrashna.disabled = false;
+        btnPrashna.innerHTML = `<span>Generate Prashnam Answer & Timing</span><span>🔮</span>`;
       }
     }
 
@@ -1371,6 +1724,9 @@
 
     function incrementMala() {
       malaCount = (malaCount + 1) % 109;
+      const progressPercent = Math.round((malaCount / 108) * 100);
+      document.getElementById('malaProgressFill').style.width = `${progressPercent}%`;
+
       if (malaCount === 108) {
         document.getElementById('malaCounter').innerText = "108 / 108 🎉 Completed!";
         alert("🎉 108 Mantra Chants Completed! Your daily Parihara is fulfilled.");
@@ -1391,17 +1747,13 @@
       html2pdf().set(opt).from(element).save();
     }
 
+    /* GENERATE CHART & PREDICTIONS - FULLY VALIDATED LIFECYCLE & MARKDOWN PARSER */
     async function calculateAndPredict() {
-      const name = document.getElementById('name').value.trim();
-      if (!name) {
-        alert("Please enter your full birth name.");
+      if (!validateBirthForm()) {
         return;
       }
 
-      const btnGen = document.getElementById('btnGenerate');
-      btnGen.disabled = true;
-      btnGen.innerHTML = `<div class="loading-spinner"></div><span>Calculating Ephemeris & Synthesizing...</span>`;
-
+      const name = document.getElementById('name').value.trim();
       const year = parseInt(document.getElementById('year').value);
       const month = parseInt(document.getElementById('month').value);
       const day = parseInt(document.getElementById('day').value);
@@ -1411,81 +1763,92 @@
       const targetVarshaphalYear = document.getElementById('targetVarshaphalYear').value;
       const targetLang = document.getElementById('languageSelect').value;
 
-      currentFacts = calculateAstrologicalFacts(name, year, month, day, hour, minute);
+      const btnGen = document.getElementById('btnGenerate');
+      btnGen.disabled = true;
+      btnGen.innerHTML = `<div class="loading-spinner"></div><span>Calculating Ephemeris & Synthesizing...</span>`;
 
-      document.getElementById('kundaliCard').style.display = 'block';
-      document.getElementById('transitCard').style.display = 'block';
-      document.getElementById('chartCard').style.display = 'block';
-      document.getElementById('resultCard').style.display = 'block';
-      document.getElementById('chatCard').style.display = 'block';
+      try {
+        currentFacts = calculateAstrologicalFacts(name, year, month, day, hour, minute);
 
-      setChartStyle(currentStyle);
+        document.getElementById('kundaliCard').style.display = 'block';
+        document.getElementById('transitCard').style.display = 'block';
+        document.getElementById('chartCard').style.display = 'block';
+        document.getElementById('resultCard').style.display = 'block';
+        document.getElementById('chatCard').style.display = 'block';
 
-      document.getElementById('vYearLabel').innerText = targetVarshaphalYear;
-      document.getElementById('vLagna').innerText = currentFacts.ascendant;
-      document.getElementById('vMoon').innerText = currentFacts.moonSign;
-      document.getElementById('vNak').innerText = currentFacts.nakshatra;
-      document.getElementById('vDasha').innerText = currentFacts.mahadasha;
-      document.getElementById('wSun').innerText = currentFacts.westernSun;
-      document.getElementById('wAsc').innerText = currentFacts.westernRising;
-      document.getElementById('cAnimal').innerText = currentFacts.chineseAnimal;
-      document.getElementById('cElem').innerText = currentFacts.chineseElement;
+        setChartStyle(currentStyle);
 
-      document.getElementById('resultTitle').innerHTML = `<span>🔮 Comprehensive Prediction & Remedies Dossier: ${domain} (${targetLang})</span>`;
-      document.getElementById('resultText').innerHTML = `
-        <div class="loading-spinner"></div>
-        <span style="margin-left: 0.75rem;">Synthesizing maximum-detail predictions & remedies in ${targetLang}...</span>
-      `;
+        document.getElementById('vYearLabel').innerText = targetVarshaphalYear;
+        document.getElementById('vLagna').innerText = currentFacts.ascendant;
+        document.getElementById('vMoon').innerText = currentFacts.moonSign;
+        document.getElementById('vNak').innerText = currentFacts.nakshatra;
+        document.getElementById('vDasha').innerText = currentFacts.mahadasha;
+        document.getElementById('wSun').innerText = currentFacts.westernSun;
+        document.getElementById('wAsc').innerText = currentFacts.westernRising;
+        document.getElementById('cAnimal').innerText = currentFacts.chineseAnimal;
+        document.getElementById('cElem').innerText = currentFacts.chineseElement;
 
-      const promptText = `You are Astrovision Astrological Synthesis Engine. ` +
-        `Perform an EXHAUSTIVE, MAXIMUM-DETAIL multi-system astrological synthesis for ${name} born on ${year}-${month}-${day} at ${hour}:${minute}.\n\n` +
-        `CALCULATED ASTROLOGICAL CHART FACTS:\n` +
-        `- Vedic Ascendant: ${currentFacts.ascendant}\n` +
-        `- Moon Sign: ${currentFacts.moonSign} (${currentFacts.nakshatra} Nakshatra)\n` +
-        `- Sun Sign: ${currentFacts.sunSign}\n` +
-        `- Active Vimshottari Dasha: ${currentFacts.mahadasha}\n` +
-        `- Chinese Zodiac Sign: ${currentFacts.chineseZodiac}\n` +
-        `- Western Tropical Sign: ${currentFacts.westernSun}\n\n` +
-        `USER PREDICTION DOMAIN: ${domain}\n` +
-        `TARGET VARSHAPHAL YEAR: ${targetVarshaphalYear}\n` +
-        `REQUIRED OUTPUT LANGUAGE: ${targetLang}\n\n` +
-        `CRITICAL REQUIREMENT: Write the ENTIRE prediction report in ${targetLang} with EXHAUSTIVE MAXIMUM DETAIL. DO NOT MENTION AI OR GEMINI.\n\n` +
-        `Structure the response clearly into these 6 Comprehensive Sections:\n` +
-        `1. EXHAUSTIVE DOMAIN OVERVIEW & LIFE DIRECTION (${domain})\n` +
-        `2. DEEP PLANETARY ANALYSIS & DIVISIONAL CHART INSIGHTS (D1 Rashi, D9 Navamsha, D10 Dashamsha)\n` +
-        `3. TIMEFRAME TRENDS & DASHA INFLUENCES (${currentFacts.mahadasha})\n` +
-        `4. MULTI-SYSTEM PERSPECTIVES (Western Tropical Aspects & Chinese Zodiac Elements)\n` +
-        `5. PERSONALIZED VEDIC REMEDIAL ACTION PLAN (PARIHARAS TO OVERCOME ISSUES & STRUGGLES):\n` +
-        `   a. Specific Vedic Poojas & Homas (e.g., Navagraha Shanti, Rudrabhishekam, Mahamrityunjaya Pooja, Rahu-Ketu Parihara, Chandi Homa, Bagalamukhi Puja)\n` +
-        `   b. Sanskrit Beeja Mantras & Stotras (exact mantra text, daily 108x chanting count, and auspicious weekdays)\n` +
-        `   c. Fasting Days & Vratas (detailed rules for Mahadasha lord & weak planets)\n` +
-        `   d. Prescribed Gemstones & Metals (primary gemstone, suitable metal, wearing finger, and energization instructions)\n` +
-        `   e. Charitable Donations (Dana) (specific items to donate to appease malefic influences)\n` +
-        `   f. Daily Lifestyle Pariharas & Habit Adjustments (direction facing, color therapies, plant offerings)\n` +
-        `6. STRATEGIC ACTIONABLE SUMMARY & TIMING GUIDANCE FOR YEAR ${targetVarshaphalYear}`;
+        document.getElementById('resultTitle').innerHTML = `<span>🔮 Comprehensive Prediction & Remedies Dossier: ${domain} (${targetLang})</span>`;
+        document.getElementById('resultText').innerHTML = `
+          <div class="loading-spinner"></div>
+          <span style="margin-left: 0.75rem;">Synthesizing maximum-detail predictions & remedies in ${targetLang}...</span>
+        `;
 
-      const aiResult = await fetchGeminiWithFailover(promptText);
+        const promptText = `You are Astrovision Astrological Synthesis Engine. ` +
+          `Perform an EXHAUSTIVE, MAXIMUM-DETAIL multi-system astrological synthesis for ${name} born on ${year}-${month}-${day} at ${hour}:${minute}.\n\n` +
+          `CALCULATED ASTROLOGICAL CHART FACTS:\n` +
+          `- Vedic Ascendant: ${currentFacts.ascendant}\n` +
+          `- Moon Sign: ${currentFacts.moonSign} (${currentFacts.nakshatra} Nakshatra)\n` +
+          `- Sun Sign: ${currentFacts.sunSign}\n` +
+          `- Active Vimshottari Dasha: ${currentFacts.mahadasha}\n` +
+          `- Chinese Zodiac Sign: ${currentFacts.chineseZodiac}\n` +
+          `- Western Tropical Sign: ${currentFacts.westernSun}\n\n` +
+          `USER PREDICTION DOMAIN: ${domain}\n` +
+          `TARGET VARSHAPHAL YEAR: ${targetVarshaphalYear}\n` +
+          `REQUIRED OUTPUT LANGUAGE: ${targetLang}\n\n` +
+          `CRITICAL REQUIREMENT: Write the ENTIRE prediction report in ${targetLang} with EXHAUSTIVE MAXIMUM DETAIL. DO NOT MENTION AI OR GEMINI.\n\n` +
+          `Structure the response clearly into these 6 Comprehensive Sections:\n` +
+          `1. EXHAUSTIVE DOMAIN OVERVIEW & LIFE DIRECTION (${domain})\n` +
+          `2. DEEP PLANETARY ANALYSIS & DIVISIONAL CHART INSIGHTS (D1 Rashi, D9 Navamsha, D10 Dashamsha)\n` +
+          `3. TIMEFRAME TRENDS & DASHA INFLUENCES (${currentFacts.mahadasha})\n` +
+          `4. MULTI-SYSTEM PERSPECTIVES (Western Tropical Aspects & Chinese Zodiac Elements)\n` +
+          `5. PERSONALIZED VEDIC REMEDIAL ACTION PLAN (PARIHARAS TO OVERCOME ISSUES & STRUGGLES):\n` +
+          `   a. Specific Vedic Poojas & Homas (e.g., Navagraha Shanti, Rudrabhishekam, Mahamrityunjaya Pooja, Rahu-Ketu Parihara, Chandi Homa, Bagalamukhi Puja)\n` +
+          `   b. Sanskrit Beeja Mantras & Stotras (exact mantra text, daily 108x chanting count, and auspicious weekdays)\n` +
+          `   c. Fasting Days & Vratas (detailed rules for Mahadasha lord & weak planets)\n` +
+          `   d. Prescribed Gemstones & Metals (primary gemstone, suitable metal, wearing finger, and energization instructions)\n` +
+          `   e. Charitable Donations (Dana) (specific items to donate to appease malefic influences)\n` +
+          `   f. Daily Lifestyle Pariharas & Habit Adjustments (direction facing, color therapies, plant offerings)\n` +
+          `6. STRATEGIC ACTIONABLE SUMMARY & TIMING GUIDANCE FOR YEAR ${targetVarshaphalYear}`;
 
-      btnGen.disabled = false;
-      btnGen.innerHTML = `<span>Generate Chart & Predictions</span><span>✦</span>`;
+        const aiResult = await fetchGeminiWithFailover(promptText);
 
-      if (aiResult.success) {
-        document.getElementById('resultText').innerText = aiResult.text;
-      } else {
-        document.getElementById('resultText').innerText =
-          `✦ ASTROVISION MULTI-SYSTEM PREDICTION & REMEDIES DOSSIER (${domain.toUpperCase()})\n` +
-          `------------------------------------------------------------\n` +
-          `Native: ${name} | Language: ${targetLang}\n` +
-          `Vedic Ascendant: ${currentFacts.ascendant} | Moon Sign: ${currentFacts.moonSign} (${currentFacts.nakshatra})\n` +
-          `Active Timing Period: ${currentFacts.mahadasha} | Chinese Zodiac: ${currentFacts.chineseZodiac}\n\n` +
-          `1. CORE DOMAIN OVERVIEW (${domain}):\n` +
-          `The ${currentFacts.ascendant} Ascendant combined with ${currentFacts.moonSign} Moon in ${currentFacts.nakshatra} Nakshatra indicates strong focus in the ${domain} domain. The active ${currentFacts.mahadasha} period brings pivotal opportunities for growth.\n\n` +
-          `2. PERSONALIZED VEDIC REMEDIES & POOJAS:\n` +
-          `- Recommended Pooja: Perform Rudrabhishekam & Navagraha Shanti Pooja on Mondays.\n` +
-          `- Daily Beeja Mantra: Chant 'Om Namah Shivaya' & 'Om Sham Shanayscharaya Namaha' 108 times daily at sunrise.\n` +
-          `- Recommended Vrata: Observe fast on Mondays or Saturdays.\n` +
-          `- Prescribed Gemstone: Wear Yellow Sapphire or Emerald in Gold/Silver ring on auspicious Thursday morning.\n` +
-          `- Charitable Donation (Dana): Donate black sesame, milk, and yellow grains on Saturdays.`;
+        if (aiResult.success) {
+          document.getElementById('resultText').innerHTML = renderMarkdown(aiResult.text);
+        } else {
+          document.getElementById('resultText').innerText =
+            `✦ ASTROVISION MULTI-SYSTEM PREDICTION & REMEDIES DOSSIER (${domain.toUpperCase()})\n` +
+            `------------------------------------------------------------\n` +
+            `Native: ${name} | Language: ${targetLang}\n` +
+            `Vedic Ascendant: ${currentFacts.ascendant} | Moon Sign: ${currentFacts.moonSign} (${currentFacts.nakshatra})\n` +
+            `Active Timing Period: ${currentFacts.mahadasha} | Chinese Zodiac: ${currentFacts.chineseZodiac}\n\n` +
+            `1. CORE DOMAIN OVERVIEW (${domain}):\n` +
+            `The ${currentFacts.ascendant} Ascendant combined with ${currentFacts.moonSign} Moon in ${currentFacts.nakshatra} Nakshatra indicates strong focus in the ${domain} domain. The active ${currentFacts.mahadasha} period brings pivotal opportunities for growth.\n\n` +
+            `2. PERSONALIZED VEDIC REMEDIES & POOJAS:\n` +
+            `- Recommended Pooja: Perform Rudrabhishekam & Navagraha Shanti Pooja on Mondays.\n` +
+            `- Daily Beeja Mantra: Chant 'Om Namah Shivaya' & 'Om Sham Shanayscharaya Namaha' 108 times daily at sunrise.\n` +
+            `- Recommended Vrata: Observe fast on Mondays or Saturdays.\n` +
+            `- Prescribed Gemstone: Wear Yellow Sapphire or Emerald in Gold/Silver ring on auspicious Thursday morning.\n` +
+            `- Charitable Donation (Dana): Donate black sesame, milk, and yellow grains on Saturdays.`;
+        }
+      } catch (err) {
+        console.error("Generation error:", err);
+        document.getElementById('resultText').innerHTML =
+          `<div style="color: var(--error); font-weight:700;">⚠️ Generation encountered an unexpected network interruption.</div>` +
+          `<button class="btn-secondary" style="margin-top:1rem;" onclick="calculateAndPredict()">🔄 Retry Generation</button>`;
+      } finally {
+        btnGen.disabled = false;
+        btnGen.innerHTML = `<span>Generate Chart & Predictions</span><span>✦</span>`;
       }
     }
 
@@ -1537,10 +1900,10 @@
         `USER QUESTION: "${userText}"\n\n` +
         `Provide maximum detail, clear explanations, and specific Vedic Poojas, Mantras (108x count), Fasting Vratas, Gemstones, and Charity guidance to overcome any struggles mentioned in the question.`;
 
-      const aiResult = await fetchGeminiWithFailover(fullPrompt);
+      const aiResult = await fetchGeminiWithFailover(promptText);
 
       if (aiResult.success) {
-        aiMsgDiv.innerText = aiResult.text;
+        aiMsgDiv.innerHTML = renderMarkdown(aiResult.text);
       } else {
         aiMsgDiv.innerText = `Astrological guidance for "${userText}": Based on your ${asc} Ascendant and active ${dasha}, perform Rudrabhishekam & chant 'Om Namah Shivaya' 108 times daily at sunrise.`;
       }
