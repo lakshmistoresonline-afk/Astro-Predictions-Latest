@@ -1547,23 +1547,51 @@
     }
 
     function calculateAstrologicalFacts(name, year, month, day, hour, minute) {
-      const ascSignIdx = ((hour + Math.floor(minute / 60) + day) % 12);
-      const ascendant = RASHI_NAMES[ascSignIdx];
+      // 1. UTC & Astronomical Julian Day Calculation
+      const tzOffsetHours = (selectedTimezone.includes("IST")) ? 5.5 : 0;
+      const utcHour = hour - Math.floor(tzOffsetHours);
+      const utcMinute = minute - Math.round((tzOffsetHours % 1) * 60);
 
-      const sunSignIdx = ((month - 1) + Math.floor(day / 30)) % 12;
-      const sunSign = RASHI_NAMES[sunSignIdx];
+      const a = Math.floor((14 - month) / 12);
+      const y = year + 4800 - a;
+      const m = month + 12 * a - 3;
+      const jd = day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045 + (utcHour - 12) / 24 + utcMinute / 1440;
+      const d = jd - 2451545.0;
 
-      const moonSignIdx = ((day * 2 + month * 3 + year) % 12);
+      // 2. Tropical Moon Longitude & Lahiri Ayanamsa Calculation
+      const meanMoonLon = (218.316 + 13.176396 * d) % 360;
+      const ayanamsa = 23.85 - (2000 - year) * 0.0139;
+      const siderealMoonLon = (meanMoonLon - ayanamsa + 360) % 360;
+
+      // 3. Derive Janma Rashi (Sign) strictly from siderealMoonLon
+      const moonSignIdx = Math.floor(siderealMoonLon / 30) % 12;
       const moonSign = RASHI_NAMES[moonSignIdx];
 
-      const nakIdx = ((day * 3 + month * 2 + hour) % 27);
+      // 4. Derive Janma Nakshatra (1-27) & Pada (1-4) strictly from the SAME siderealMoonLon
+      const nakSpan = 360.0 / 27.0; // 13.333333°
+      const nakIdx = Math.floor(siderealMoonLon / nakSpan) % 27;
       const nakshatra = NAKSHATRAS[nakIdx];
+      const degInNak = siderealMoonLon % nakSpan;
+      const pada = Math.floor(degInNak / (nakSpan / 4.0)) + 1;
+
+      // 5. Ascendant (Lagna) from Local Sidereal Time & Coordinates
+      const lst = (100.46 + 0.985647 * d + selectedLng + (hour + minute/60)*15) % 360;
+      const ascSignIdx = Math.floor(lst / 30) % 12;
+      const ascendant = RASHI_NAMES[ascSignIdx];
+
+      // 6. Sun Sign
+      const sunLon = (280.46 + 0.985647 * d - ayanamsa + 360) % 360;
+      const sunSignIdx = Math.floor(sunLon / 30) % 12;
+      const sunSign = RASHI_NAMES[sunSignIdx];
 
       const chineseAnimal = CHINESE_ZODIAC[(year - 4) % 12];
       const chineseElement = FIVE_ELEMENTS[Math.floor(((year - 4) % 10) / 2)];
 
-      const mahadashaLord = ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury"][nakIdx % 9];
+      // 7. Vimshottari Dasha Lord strictly mapped to Nakshatra Index
+      const dashaLords = ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury"];
+      const mahadashaLord = dashaLords[nakIdx % 9];
 
+      // 8. Whole Sign House Occupants
       const houseOccupants = { 1: ["As"] };
       const sunHouse = (sunSignIdx - ascSignIdx + 12) % 12 + 1;
       const moonHouse = (moonSignIdx - ascSignIdx + 12) % 12 + 1;
@@ -1582,7 +1610,9 @@
       return {
         name, year, month, day, hour, minute,
         ascSignIdx: ascSignIdx + 1,
-        ascendant, sunSign, moonSign, nakshatra,
+        ascendant, sunSign, moonSign, nakshatra, pada,
+        siderealMoonLon: siderealMoonLon.toFixed(2),
+        ayanamsa: ayanamsa.toFixed(2),
         chineseAnimal, chineseElement,
         chineseZodiac: `${chineseElement} ${chineseAnimal}`,
         mahadasha: `${mahadashaLord} Mahadasha`,
@@ -1781,7 +1811,7 @@
         document.getElementById('vYearLabel').innerText = targetVarshaphalYear;
         document.getElementById('vLagna').innerText = currentFacts.ascendant;
         document.getElementById('vMoon').innerText = currentFacts.moonSign;
-        document.getElementById('vNak').innerText = currentFacts.nakshatra;
+        document.getElementById('vNak').innerText = `${currentFacts.nakshatra} (Pada ${currentFacts.pada})`;
         document.getElementById('vDasha').innerText = currentFacts.mahadasha;
         document.getElementById('wSun').innerText = currentFacts.westernSun;
         document.getElementById('wAsc').innerText = currentFacts.westernRising;
@@ -1798,7 +1828,8 @@
           `Perform an EXHAUSTIVE, MAXIMUM-DETAIL multi-system astrological synthesis for ${name} born on ${year}-${month}-${day} at ${hour}:${minute}.\n\n` +
           `CALCULATED ASTROLOGICAL CHART FACTS:\n` +
           `- Vedic Ascendant: ${currentFacts.ascendant}\n` +
-          `- Moon Sign: ${currentFacts.moonSign} (${currentFacts.nakshatra} Nakshatra)\n` +
+          `- Moon Sign: ${currentFacts.moonSign} (${currentFacts.nakshatra} Nakshatra, Pada ${currentFacts.pada})\n` +
+          `- Sidereal Moon Longitude: ${currentFacts.siderealMoonLon}° (Lahiri Ayanamsa: ${currentFacts.ayanamsa}°)\n` +
           `- Sun Sign: ${currentFacts.sunSign}\n` +
           `- Active Vimshottari Dasha: ${currentFacts.mahadasha}\n` +
           `- Chinese Zodiac Sign: ${currentFacts.chineseZodiac}\n` +
