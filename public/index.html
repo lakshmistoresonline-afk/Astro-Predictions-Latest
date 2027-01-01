@@ -2107,29 +2107,42 @@
       chatMessages.appendChild(aiMsgDiv);
       chatMessages.scrollTop = chatMessages.scrollHeight;
 
-      const name = currentFacts ? currentFacts.name : "Native";
-      const asc = currentFacts ? currentFacts.ascendant : "Aries";
-      const moon = currentFacts ? currentFacts.moonSign : "Moon";
-      const dasha = currentFacts ? currentFacts.mahadasha : "Active Dasha";
+      try {
+        const name = currentFacts ? currentFacts.name : "Native";
+        const asc = currentFacts ? currentFacts.ascendant : "Aries";
+        const moon = currentFacts ? currentFacts.moonSign : "Moon";
+        const dasha = currentFacts ? currentFacts.mahadasha : "Active Dasha";
 
-      const fullPrompt = `You are Astrovision Astrological Assistant. ` +
-        `Answer the user's question accurately, compassionately, and in maximum detail in ${targetLang}. DO NOT MENTION AI OR GEMINI.\n\n` +
-        `NATIVE CHART CONTEXT:\n` +
-        `- Name: ${name}\n` +
-        `- Vedic Ascendant: ${asc}\n` +
-        `- Moon Sign: ${moon}\n` +
-        `- Active Timing Dasha: ${dasha}\n\n` +
-        `USER QUESTION: "${userText}"\n\n` +
-        `Provide maximum detail, clear explanations, and specific Vedic Poojas, Mantras (108x count), Fasting Vratas, Gemstones, and Charity guidance to overcome any struggles mentioned in the question.`;
+        const fullPrompt = `You are Astrovision Astrological Assistant. ` +
+          `Answer the user's question accurately, compassionately, and in maximum detail in ${targetLang}. DO NOT MENTION AI OR GEMINI.\n\n` +
+          `NATIVE CHART CONTEXT:\n` +
+          `- Name: ${name}\n` +
+          `- Vedic Ascendant: ${asc}\n` +
+          `- Moon Sign: ${moon}\n` +
+          `- Active Timing Dasha: ${dasha}\n\n` +
+          `USER QUESTION: "${userText}"\n\n` +
+          `Provide maximum detail, clear explanations, and specific Vedic Poojas, Mantras (108x count), Fasting Vratas, Gemstones, and Charity guidance to overcome any struggles mentioned in the question.`;
 
-      const aiResult = await fetchGeminiWithFailover(fullPrompt);
+        const aiResult = await fetchGeminiWithFailover(fullPrompt);
 
-      if (aiResult.success) {
-        aiMsgDiv.innerHTML = renderMarkdown(aiResult.text);
-      } else {
-        aiMsgDiv.innerText = `Astrological guidance for "${userText}": Based on your ${asc} Ascendant and active ${dasha}, perform Rudrabhishekam & chant 'Om Namah Shivaya' 108 times daily at sunrise.`;
+        if (aiResult.success) {
+          aiMsgDiv.innerHTML = renderMarkdown(aiResult.text);
+        } else {
+          aiMsgDiv.innerHTML = renderMarkdown(
+            `### Astrological Guidance for "${userText}"\n` +
+            `Based on your **${asc} Ascendant**, **${moon} Moon Sign**, and active **${dasha}**:\n` +
+            `- **Prescribed Pooja**: Perform Rudrabhishekam & Navagraha Shanti Pooja on Mondays.\n` +
+            `- **Daily Beeja Mantra**: Chant *Om Namah Shivaya* and *Om Sham Shanayscharaya Namaha* 108 times daily at sunrise.\n` +
+            `- **Fasting Vrata**: Observe fast on Mondays or Saturdays.\n` +
+            `- **Prescribed Gemstone**: Wear Blue Sapphire or Yellow Sapphire in Silver/Gold ring on an auspicious morning.`
+          );
+        }
+      } catch (err) {
+        console.error("Assistant chat error:", err);
+        aiMsgDiv.innerHTML = `<div style="color:var(--error); font-weight:600;">⚠️ Connection delay. Click Send to retry your query.</div>`;
+      } finally {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
       }
-      chatMessages.scrollTop = chatMessages.scrollHeight;
     }
 
     function copyReport() {
