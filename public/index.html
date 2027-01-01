@@ -74,6 +74,7 @@
       justify-content: center;
       font-size: 1.2rem;
       color: var(--accent-gold);
+      flex-shrink: 0;
     }
 
     .brand-title {
@@ -107,6 +108,7 @@
       border-radius: 20px;
       font-size: 0.78rem;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .status-dot {
@@ -114,6 +116,7 @@
       height: 7px;
       background-color: var(--success);
       border-radius: 50%;
+      flex-shrink: 0;
     }
 
     .lang-select {
@@ -171,6 +174,8 @@
       margin-bottom: 1.25rem;
       border-bottom: 1px solid var(--border-color);
       padding-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
     .card-title {
@@ -281,12 +286,13 @@
       justify-content: center;
       align-items: center;
       padding: 0.5rem 0;
+      width: 100%;
     }
 
     /* Multi-System Overview Grid */
     .system-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 1.1rem;
       margin-top: 1rem;
     }
@@ -339,12 +345,14 @@
       font-size: 0.98rem;
       color: var(--text-primary);
       white-space: pre-wrap;
+      word-break: break-word;
     }
 
     .action-bar {
       display: flex;
       gap: 0.85rem;
       margin-top: 1.2rem;
+      flex-wrap: wrap;
     }
 
     .btn-secondary {
@@ -366,9 +374,9 @@
 
     .planet-badge {
       display: inline-block;
-      padding: 2px 6px;
+      padding: 2px 5px;
       border-radius: 4px;
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
       color: var(--bg-main);
       margin: 1px;
@@ -405,11 +413,12 @@
     }
 
     .chat-message {
-      max-width: 85%;
+      max-width: 90%;
       padding: 0.9rem 1.2rem;
       border-radius: 14px;
       font-size: 0.95rem;
       line-height: 1.65;
+      word-break: break-word;
     }
 
     .chat-user {
@@ -430,7 +439,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
-      padding: 0.75rem 1.25rem;
+      padding: 0.75rem 1rem;
       background-color: var(--bg-main);
       border-top: 1px solid var(--border-color);
     }
@@ -454,7 +463,7 @@
     .chat-input-bar {
       display: flex;
       gap: 0.5rem;
-      padding: 0.85rem 1.25rem;
+      padding: 0.85rem 1rem;
       background-color: var(--bg-secondary);
       border-top: 1px solid var(--border-color);
     }
@@ -476,6 +485,95 @@
       width: 22px;
       height: 22px;
       animation: spin 0.8s linear infinite;
+    }
+
+    /* DIGITAL MALA PLAYER */
+    .mala-player {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .mala-count {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    /* -------------------------------------------------------------------------- */
+    /* MOBILE RESPONSIVE CSS ENHANCEMENTS (< 640px) */
+    /* -------------------------------------------------------------------------- */
+    @media (max-width: 640px) {
+      header {
+        padding: 0.85rem 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+
+      .nav-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .lang-select {
+        flex: 1;
+        max-width: 170px;
+      }
+
+      main {
+        width: 95%;
+        margin: 1rem 0;
+      }
+
+      .card-panel {
+        padding: 1.1rem;
+      }
+
+      .grid-3, .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+      }
+
+      .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+
+      .segmented-control {
+        width: 100%;
+      }
+
+      .tab-btn {
+        flex: 1;
+        text-align: center;
+      }
+
+      .action-bar {
+        flex-direction: column;
+      }
+
+      .action-bar button {
+        width: 100% !important;
+      }
+
+      .chat-message {
+        max-width: 95%;
+      }
+
+      .report-console {
+        padding: 1.1rem;
+        font-size: 0.92rem;
+      }
     }
   </style>
 </head>
@@ -582,7 +680,7 @@
         </button>
       </div>
 
-      <!-- High-Definition Rashi Kundali Visualizer -->
+      <!-- High-Definition Rashi Kundali Visualizer (Responsive SVG) -->
       <div class="card-panel" id="kundaliCard" style="display:none;">
         <div class="card-header">
           <div class="card-title">
@@ -637,12 +735,12 @@
         </button>
 
         <div id="prashnaOutputCard" style="display:none; margin-top: 1.2rem; padding: 1.4rem; background: var(--bg-secondary); border-radius: 12px; border: 1px solid var(--border-color);">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <div style="font-size: 1.25rem; font-weight: 700; color: var(--accent-gold);" id="prashnaVerdict">Verdict: HIGHLY FAVORABLE</div>
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <div style="font-size: 1.2rem; font-weight: 700; color: var(--accent-gold);" id="prashnaVerdict">Verdict: HIGHLY FAVORABLE</div>
             <div style="background: rgba(84, 185, 138, 0.15); color: var(--success); padding: 0.3rem 0.8rem; border-radius: 20px; font-weight: 600; font-size: 0.85rem;" id="prashnaScore">85.0% Probability</div>
           </div>
-          <div style="color: var(--accent-violet); font-weight: 600; font-size: 0.9rem; margin-top: 0.5rem;" id="prashnaLagnaDetails">Prashna Lagna: Sagittarius | Arudha Rashi: Virgo | Ithasala Yoga: ACTIVE</div>
-          <div style="color: var(--text-primary); line-height: 1.7; margin-top: 0.75rem; white-space: pre-wrap;" id="prashnaSummary">Prashna indicates strong Karya Siddhi.</div>
+          <div style="color: var(--accent-violet); font-weight: 600; font-size: 0.88rem; margin-top: 0.5rem;" id="prashnaLagnaDetails">Prashna Lagna: Sagittarius | Arudha Rashi: Virgo | Ithasala Yoga: ACTIVE</div>
+          <div style="color: var(--text-primary); line-height: 1.7; margin-top: 0.75rem; white-space: pre-wrap; word-break: break-word;" id="prashnaSummary">Prashna indicates strong Karya Siddhi.</div>
         </div>
       </div>
 
@@ -944,7 +1042,7 @@
 
     function generateNorthIndianSvg(ascSignIdx, houseOccupants) {
       const dict = getLangDict();
-      let svg = `<svg width="340" height="340" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="background:#10172A; border-radius:14px; border:1px solid #28334B;">
+      let svg = `<svg width="100%" height="auto" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="background:#10172A; border-radius:14px; border:1px solid #28334B; max-width: 360px;">
         <rect x="10" y="10" width="380" height="380" fill="#10172A" stroke="#C5A46D" stroke-width="2" />
         <line x1="10" y1="10" x2="390" y2="390" stroke="#28334B" stroke-width="1.2" />
         <line x1="390" y1="10" x2="10" y2="390" stroke="#28334B" stroke-width="1.2" />
@@ -980,7 +1078,7 @@
 
     function generateSouthIndianSvg(ascSignIdx, houseOccupants) {
       const dict = getLangDict();
-      let svg = `<svg width="340" height="340" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="background:#10172A; border-radius:14px; border:1px solid #28334B;">
+      let svg = `<svg width="100%" height="auto" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="background:#10172A; border-radius:14px; border:1px solid #28334B; max-width: 360px;">
         <rect x="10" y="10" width="380" height="380" fill="#10172A" stroke="#C5A46D" stroke-width="2" />
         <line x1="105" y1="10" x2="105" y2="390" stroke="#28334B" stroke-width="1.2" />
         <line x1="200" y1="10" x2="200" y2="390" stroke="#28334B" stroke-width="1.2" />
