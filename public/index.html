@@ -867,6 +867,12 @@
           <div class="card-title">
             <span>✦ Birth Particulars</span>
           </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <select id="savedProfilesSelect" class="field-select" style="padding: 0.35rem 0.65rem; font-size: 0.8rem; width: auto;" onchange="onSelectSavedProfile()">
+              <option value="">-- Saved Profiles --</option>
+            </select>
+            <button class="btn-secondary" style="padding: 0.35rem 0.65rem; font-size: 0.78rem;" onclick="saveBirthProfile()">💾 Save Profile</button>
+          </div>
         </div>
 
         <div id="formGlobalError" class="field-error"></div>
@@ -1724,6 +1730,66 @@
       };
     }
 
+    function saveBirthProfile() {
+      const name = document.getElementById('name').value.trim();
+      if (!name) {
+        alert("Please enter a birth name to save profile.");
+        return;
+      }
+      const profile = {
+        name,
+        year: document.getElementById('year').value,
+        month: document.getElementById('month').value,
+        day: document.getElementById('day').value,
+        hour: document.getElementById('hour').value,
+        minute: document.getElementById('minute').value,
+        city: document.getElementById('birthCity').value,
+        lat: selectedLat,
+        lng: selectedLng,
+        tz: selectedTimezone
+      };
+
+      let profiles = JSON.parse(localStorage.getItem('savedAstroProfiles') || '[]');
+      profiles = profiles.filter(p => p.name !== name);
+      profiles.unshift(profile);
+      localStorage.setItem('savedAstroProfiles', JSON.stringify(profiles));
+      loadSavedBirthProfiles();
+      alert(`Profile "${name}" saved!`);
+    }
+
+    function loadSavedBirthProfiles() {
+      const selectEl = document.getElementById('savedProfilesSelect');
+      if (!selectEl) return;
+
+      const profiles = JSON.parse(localStorage.getItem('savedAstroProfiles') || '[]');
+      selectEl.innerHTML = '<option value="">-- Saved Profiles --</option>';
+
+      profiles.forEach((p, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.innerText = `${p.name} (${p.year}-${p.month}-${p.day})`;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    function onSelectSavedProfile() {
+      const selectEl = document.getElementById('savedProfilesSelect');
+      const idx = selectEl.value;
+      if (idx === "") return;
+
+      const profiles = JSON.parse(localStorage.getItem('savedAstroProfiles') || '[]');
+      const p = profiles[idx];
+      if (!p) return;
+
+      document.getElementById('name').value = p.name;
+      document.getElementById('year').value = p.year;
+      document.getElementById('month').value = p.month;
+      document.getElementById('day').value = p.day;
+      document.getElementById('hour').value = p.hour;
+      document.getElementById('minute').value = p.minute;
+      selectPresetCity(p.city, p.lat, p.lng, p.tz);
+    }
+
     window.onload = function() {
       document.getElementById('kundaliCard').style.display = 'none';
       document.getElementById('transitCard').style.display = 'none';
@@ -1731,6 +1797,7 @@
       document.getElementById('resultCard').style.display = 'none';
       document.getElementById('chatCard').style.display = 'none';
       updateLocationInfo();
+      loadSavedBirthProfiles();
 
       document.addEventListener('click', function(e) {
         if (!e.target.closest('#birthCity') && !e.target.closest('#citySearchResults')) {
