@@ -457,6 +457,41 @@
       font-weight: 600;
     }
 
+    /* Birth Astrology & Janma Nakshatra Summary Card */
+    .summary-card {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--accent-gold);
+      border-radius: 14px;
+      padding: 1.4rem;
+      margin-top: 1.2rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+
+    .summary-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .summary-label {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .summary-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
     /* Report Navigation Bar */
     .report-nav-bar {
       display: flex;
@@ -492,7 +527,7 @@
       border-radius: 14px;
       padding: 1.8rem;
       line-height: 1.85;
-      font-size: 0.98rem;
+      font-size: 1rem;
       color: var(--text-primary);
       word-break: break-word;
     }
@@ -876,11 +911,12 @@
         <!-- DYNAMIC BIRTHPLACE SEARCH & GEOCODING FIELD -->
         <div class="field-group">
           <label class="field-label" for="birthCity">Birthplace / City *</label>
-          <input type="text" id="birthCity" class="field-input" value="Chennai, Tamil Nadu, India" placeholder="Type city or town name..." oninput="onBirthCityInput()" autocomplete="off">
+          <input type="text" id="birthCity" class="field-input" value="Palakkad, Kerala, India" placeholder="Type city or town name..." oninput="onBirthCityInput()" autocomplete="off">
           <div id="citySearchResults" class="city-search-results"></div>
           <div id="birthCityError" class="field-error">Please select or type a valid birthplace.</div>
 
           <div class="city-pills-row">
+            <span class="city-pill" onclick="selectPresetCity('Palakkad, Kerala', 10.7867, 76.6548, 'IST (UTC+5:30)')">Palakkad</span>
             <span class="city-pill" onclick="selectPresetCity('Chennai, Tamil Nadu', 13.0827, 80.2707, 'IST (UTC+5:30)')">Chennai</span>
             <span class="city-pill" onclick="selectPresetCity('Mumbai, Maharashtra', 19.0760, 72.8777, 'IST (UTC+5:30)')">Mumbai</span>
             <span class="city-pill" onclick="selectPresetCity('New Delhi, NCR', 28.7041, 77.1025, 'IST (UTC+5:30)')">Delhi</span>
@@ -891,7 +927,7 @@
           </div>
 
           <div class="location-info-badge" id="locationInfoBadge">
-            📍 Coordinates: 13.0827° N, 80.2707° E | Timezone: IST (UTC+5:30)
+            📍 Coordinates: 10.7867° N, 76.6548° E | Timezone: IST (UTC+5:30)
           </div>
         </div>
 
@@ -942,6 +978,40 @@
         <div class="chart-wrapper" id="kundaliSvgContainer">
           <!-- Rendered SVG Chart -->
         </div>
+
+        <!-- SECTION A: PROMINENT BIRTH ASTROLOGY & JANMA NAKSHATRA SUMMARY CARD -->
+        <div class="summary-card" id="nakshatraSummaryCard">
+          <div class="card-title" style="font-size: 1.05rem; margin-bottom: 0.9rem;">
+            <span>🌟 Verified Janma Nakshatra & Sidereal Summary</span>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span class="summary-label">Janma Rashi (Sign)</span>
+              <span class="summary-val" id="sumRashi">Cancer (Karka)</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Janma Nakshatra</span>
+              <span class="summary-val" id="sumNakshatra">Pushya</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Nakshatra Pada</span>
+              <span class="summary-val" id="sumPada">Pada 1</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Nakshatra Lord</span>
+              <span class="summary-val" id="sumLord">Saturn (Shani)</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Sidereal Moon Lon</span>
+              <span class="summary-val" id="sumMoonDeg">94.13°</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Ayanamsa Used</span>
+              <span class="summary-val" id="sumAyanamsa">Lahiri (23.67°)</span>
+            </div>
+          </div>
+        </div>
+
       </div>
 
       <!-- Prashnam Horary Query Panel -->
@@ -1244,7 +1314,7 @@
       },
       Gujarati: {
         signs: ["મેષ", "વૃષભ", "મિથુન", "કર્ક", "સિંહ", "કન્યા", "તુલા", "વૃશ્ચિક", "ધનુ", "મકર", "કુંભ", "મીન"],
-        planets: { As: "લગ્ન", Su: "સૂર્ય", Mo: "ચંદ્ર", Ma: "મંગળ", Me: "બુધ", Ju: "ગુરુ", Ve: "શુક્ર", Sa: "શનિ", Ra: "રાહુ", Ke: "કેતુ" },
+        planets: { As: "લગ્ન", Su: "સૂર્ય", Mo: "ચંદ્ર", Ma: "મંગળ", Me: "બુધ", Ju: "શુક્ર", Sa: "શનિ", Ra: "રાહુ", Ke: "કેતુ" },
         chartTitle: "રાશિ ચક્ર (D1)"
       },
       Kannada: {
@@ -1264,8 +1334,8 @@
     let malaCount = 0;
     let geocodeTimeout = null;
 
-    let selectedLat = 13.0827;
-    let selectedLng = 80.2707;
+    let selectedLat = 10.7867;
+    let selectedLng = 76.6548;
     let selectedTimezone = "IST (UTC+5:30)";
 
     const HOUSE_POSITIONS = {
@@ -1611,6 +1681,7 @@
         name, year, month, day, hour, minute,
         ascSignIdx: ascSignIdx + 1,
         ascendant, sunSign, moonSign, nakshatra, pada,
+        nakshatraLord: mahadashaLord,
         siderealMoonLon: siderealMoonLon.toFixed(2),
         ayanamsa: ayanamsa.toFixed(2),
         chineseAnimal, chineseElement,
@@ -1807,6 +1878,14 @@
         document.getElementById('chatCard').style.display = 'block';
 
         setChartStyle(currentStyle);
+
+        // Update Birth Astrology & Janma Nakshatra Summary Card
+        document.getElementById('sumRashi').innerText = `${currentFacts.moonSign}`;
+        document.getElementById('sumNakshatra').innerText = `${currentFacts.nakshatra}`;
+        document.getElementById('sumPada').innerText = `Pada ${currentFacts.pada}`;
+        document.getElementById('sumLord').innerText = `${currentFacts.nakshatraLord}`;
+        document.getElementById('sumMoonDeg').innerText = `${currentFacts.siderealMoonLon}°`;
+        document.getElementById('sumAyanamsa').innerText = `Lahiri (${currentFacts.ayanamsa}°)`;
 
         document.getElementById('vYearLabel').innerText = targetVarshaphalYear;
         document.getElementById('vLagna').innerText = currentFacts.ascendant;
