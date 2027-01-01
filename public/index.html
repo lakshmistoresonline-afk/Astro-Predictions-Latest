@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Astrovision — Premium Cosmic Intelligence Platform</title>
+  <title>Astrovision v6 — Professional Astrology Intelligence Platform</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -43,18 +43,19 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Application Header Shell */
+    /* Application Header Shell & Top Navigation */
     header {
       width: 100%;
       background-color: var(--bg-secondary);
       border-bottom: 1px solid var(--border-color);
-      padding: 1rem 2rem;
+      padding: 0.85rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
       z-index: 100;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
     }
 
     .brand {
@@ -64,22 +65,22 @@
     }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       background-color: var(--surface-elevated);
       border: 1px solid var(--accent-gold);
       border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       color: var(--accent-gold);
       flex-shrink: 0;
     }
 
     .brand-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 700;
       letter-spacing: 0.5px;
       color: var(--accent-gold);
@@ -89,6 +90,28 @@
       font-size: 0.75rem;
       color: var(--text-secondary);
       margin-top: 1px;
+    }
+
+    /* Navigation Menu */
+    .app-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent-gold);
+      background-color: var(--surface-card);
     }
 
     .nav-actions {
@@ -126,22 +149,22 @@
       padding: 0.45rem 0.85rem;
       border-radius: 8px;
       font-size: 0.88rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       outline: none;
     }
 
-    /* Main Container */
+    /* Main Container - Preserving Two Column Layout */
     main {
       width: 92%;
-      max-width: 1150px;
+      max-width: 1200px;
       margin: 2rem 0;
     }
 
     .grid-layout {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.5rem;
+      gap: 1.8rem;
     }
 
     @media (min-width: 960px) {
@@ -158,7 +181,7 @@
       background-color: var(--surface-card);
       border: 1px solid var(--border-color);
       border-radius: 16px;
-      padding: 1.6rem;
+      padding: 1.8rem;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
       transition: border-color 0.25s, box-shadow 0.25s;
     }
@@ -171,16 +194,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
       border-bottom: 1px solid var(--border-color);
-      padding-bottom: 0.75rem;
+      padding-bottom: 0.85rem;
       flex-wrap: wrap;
       gap: 0.5rem;
     }
 
     .card-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--accent-gold);
       display: flex;
@@ -188,16 +211,16 @@
       gap: 0.5rem;
     }
 
-    /* Form Fields */
+    /* Form Fields & Grouping */
     .field-group {
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
     }
 
     .field-label {
       display: block;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.45rem;
       color: var(--text-secondary);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -205,57 +228,62 @@
 
     .field-input, .field-select {
       width: 100%;
-      padding: 0.75rem 0.95rem;
+      padding: 0.8rem 1rem;
       border-radius: 10px;
       border: 1px solid var(--border-color);
       background-color: var(--bg-secondary);
       color: var(--text-primary);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .field-input:focus, .field-select:focus {
       border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(197, 164, 109, 0.2);
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem;
+      gap: 0.75rem;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.65rem;
+      gap: 0.75rem;
     }
 
+    /* Refined Primary Generate Button */
     .btn-cta {
       width: 100%;
       background-color: var(--accent-gold);
       color: var(--bg-main);
       font-family: 'Space Grotesk', sans-serif;
       font-weight: 700;
-      font-size: 0.98rem;
-      padding: 0.9rem 1.4rem;
+      font-size: 1rem;
+      padding: 0.95rem 1.5rem;
       border: none;
       border-radius: 12px;
       cursor: pointer;
-      margin-top: 1.1rem;
+      margin-top: 1.2rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      transition: background-color 0.2s, transform 0.15s;
+      gap: 0.6rem;
+      box-shadow: 0 4px 15px rgba(197, 164, 109, 0.25);
+      transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
     }
 
     .btn-cta:hover {
       background-color: #d8b277;
       transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(197, 164, 109, 0.35);
     }
 
+    /* Segmented Tab Switcher for Chart */
     .segmented-control {
       display: flex;
       background-color: var(--bg-secondary);
@@ -265,8 +293,8 @@
     }
 
     .tab-btn {
-      padding: 0.35rem 0.8rem;
-      font-size: 0.8rem;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-secondary);
       background: transparent;
@@ -279,6 +307,7 @@
     .tab-btn.active {
       background-color: var(--surface-elevated);
       color: var(--accent-gold);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
 
     .chart-wrapper {
@@ -293,37 +322,38 @@
     .system-cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.1rem;
+      gap: 1.25rem;
       margin-top: 1rem;
     }
 
     .system-card {
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1.25rem;
-      transition: border-color 0.2s;
+      border-radius: 14px;
+      padding: 1.35rem;
+      transition: border-color 0.2s, transform 0.2s;
     }
 
     .system-card:hover {
       border-color: var(--accent-violet);
+      transform: translateY(-2px);
     }
 
     .system-card-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--accent-gold);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.8rem;
       border-bottom: 1px solid var(--border-color);
-      padding-bottom: 0.4rem;
+      padding-bottom: 0.45rem;
     }
 
     .system-card-row {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 0.45rem;
-      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.86rem;
     }
 
     .system-card-label {
@@ -335,14 +365,42 @@
       font-weight: 600;
     }
 
-    /* Report Console */
+    /* Report Navigation Bar for Structured Dossier */
+    .report-nav-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+    }
+
+    .report-nav-pill {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .report-nav-pill:hover, .report-nav-pill.active {
+      color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      background-color: var(--surface-elevated);
+    }
+
+    /* Report Console Output */
     .report-console {
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 1.6rem;
-      line-height: 1.8;
-      font-size: 0.98rem;
+      border-radius: 14px;
+      padding: 1.8rem;
+      line-height: 1.85;
+      font-size: 1rem;
       color: var(--text-primary);
       white-space: pre-wrap;
       word-break: break-word;
@@ -350,8 +408,8 @@
 
     .action-bar {
       display: flex;
-      gap: 0.85rem;
-      margin-top: 1.2rem;
+      gap: 1rem;
+      margin-top: 1.4rem;
       flex-wrap: wrap;
     }
 
@@ -359,10 +417,10 @@
       background-color: var(--surface-elevated);
       color: var(--text-primary);
       border: 1px solid var(--border-color);
-      padding: 0.75rem 1.25rem;
+      padding: 0.8rem 1.4rem;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
       transition: border-color 0.2s;
     }
@@ -374,9 +432,9 @@
 
     .planet-badge {
       display: inline-block;
-      padding: 2px 5px;
-      border-radius: 4px;
-      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--bg-main);
       margin: 1px;
@@ -397,7 +455,7 @@
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-color);
       border-radius: 14px;
-      height: 400px;
+      height: 420px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -405,19 +463,19 @@
 
     .chat-messages {
       flex: 1;
-      padding: 1.25rem;
+      padding: 1.4rem;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 1.1rem;
     }
 
     .chat-message {
-      max-width: 90%;
-      padding: 0.9rem 1.2rem;
+      max-width: 88%;
+      padding: 1rem 1.3rem;
       border-radius: 14px;
-      font-size: 0.95rem;
-      line-height: 1.65;
+      font-size: 0.96rem;
+      line-height: 1.7;
       word-break: break-word;
     }
 
@@ -438,8 +496,8 @@
     .chat-prompt-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
-      padding: 0.75rem 1rem;
+      gap: 0.5rem;
+      padding: 0.85rem 1.4rem;
       background-color: var(--bg-main);
       border-top: 1px solid var(--border-color);
     }
@@ -448,29 +506,30 @@
       background-color: var(--surface-card);
       border: 1px solid var(--border-color);
       color: var(--accent-gold);
-      padding: 0.35rem 0.75rem;
-      border-radius: 16px;
-      font-size: 0.78rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 18px;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, background-color 0.2s;
     }
 
     .prompt-pill:hover {
       border-color: var(--accent-gold);
+      background-color: var(--surface-elevated);
     }
 
     .chat-input-bar {
       display: flex;
-      gap: 0.5rem;
-      padding: 0.85rem 1rem;
+      gap: 0.6rem;
+      padding: 0.9rem 1.4rem;
       background-color: var(--bg-secondary);
       border-top: 1px solid var(--border-color);
     }
 
     .chat-input-bar input {
       flex: 1;
-      padding: 0.75rem 1rem;
+      padding: 0.8rem 1.1rem;
       border-radius: 10px;
       border: 1px solid var(--border-color);
       background-color: var(--bg-main);
@@ -487,36 +546,45 @@
       animation: spin 0.8s linear infinite;
     }
 
-    /* DIGITAL MALA PLAYER */
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Digital Mala Player */
     .mala-player {
       background-color: var(--bg-secondary);
       border: 1px solid var(--border-color);
       border-radius: 14px;
-      padding: 1.25rem;
+      padding: 1.4rem;
       margin-top: 0.75rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.8rem;
+      gap: 1rem;
     }
 
     .mala-count {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
+      font-size: 2.2rem;
       font-weight: 700;
       color: var(--accent-gold);
     }
 
-    /* -------------------------------------------------------------------------- */
-    /* MOBILE RESPONSIVE CSS ENHANCEMENTS (< 640px) */
-    /* -------------------------------------------------------------------------- */
+    /* Mobile Responsive Optimizations (< 640px) */
     @media (max-width: 640px) {
       header {
         padding: 0.85rem 1rem;
         flex-direction: column;
         align-items: flex-start;
         gap: 0.75rem;
+      }
+
+      .app-nav {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 0.3rem;
       }
 
       .nav-actions {
@@ -535,12 +603,12 @@
       }
 
       .card-panel {
-        padding: 1.1rem;
+        padding: 1.15rem;
       }
 
       .grid-3, .grid-2 {
         grid-template-columns: 1fr;
-        gap: 0.6rem;
+        gap: 0.65rem;
       }
 
       .card-header {
@@ -571,23 +639,34 @@
       }
 
       .report-console {
-        padding: 1.1rem;
-        font-size: 0.92rem;
+        padding: 1.15rem;
+        font-size: 0.94rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Application Shell Header -->
+  <!-- Application Shell Header & Navigation -->
   <header>
     <div class="brand">
       <div class="brand-logo">✦</div>
       <div>
         <div class="brand-title">ASTROVISION</div>
-        <div class="brand-tag">Premium Cosmic Intelligence Platform</div>
+        <div class="brand-tag">Professional Astrology Intelligence Platform</div>
       </div>
     </div>
+
+    <!-- Navigation Menu for Dashboard, Birth Chart, Multi-System, Predictions, Prashnam, Tools -->
+    <nav class="app-nav" aria-label="Main Navigation">
+      <a href="#formPanel" class="nav-link active">Dashboard</a>
+      <a href="#kundaliCard" class="nav-link">Birth Chart</a>
+      <a href="#chartCard" class="nav-link">Multi-System</a>
+      <a href="#resultCard" class="nav-link">Predictions</a>
+      <a href="#prashnaCard" class="nav-link">Prashnam</a>
+      <a href="#toolsCard" class="nav-link">Tools & Mala</a>
+    </nav>
+
     <div class="nav-actions">
       <div class="status-badge">
         <span class="status-dot"></span> DE440s Kernel Active
@@ -605,12 +684,12 @@
     </div>
   </header>
 
-  <!-- Dashboard Main Layout -->
+  <!-- Dashboard Main Layout - Preserving Two-Column Layout -->
   <main>
     <div class="grid-layout">
 
-      <!-- Form Card Panel -->
-      <div class="card-panel">
+      <!-- Form Card Panel (Left Column) -->
+      <div class="card-panel" id="formPanel">
         <div class="card-header">
           <div class="card-title">
             <span>✦ Birth Particulars</span>
@@ -674,13 +753,13 @@
           </div>
         </div>
 
-        <button class="btn-cta" onclick="calculateAndPredict()">
+        <button class="btn-cta" id="btnGenerate" onclick="calculateAndPredict()">
           <span>Generate Chart & Predictions</span>
           <span>✦</span>
         </button>
       </div>
 
-      <!-- High-Definition Rashi Kundali Visualizer (Responsive SVG) -->
+      <!-- High-Definition Rashi Kundali Visualizer (Right Column - Preserving Chart Size) -->
       <div class="card-panel" id="kundaliCard" style="display:none;">
         <div class="card-header">
           <div class="card-title">
@@ -698,7 +777,7 @@
       </div>
 
       <!-- Prashnam Horary Query Panel -->
-      <div class="card-panel col-span-2">
+      <div class="card-panel col-span-2" id="prashnaCard">
         <div class="card-header">
           <div class="card-title">
             <span>🔮 Prashnam (Horary Query & Instant Decision Answer)</span>
@@ -817,12 +896,21 @@
         </div>
       </div>
 
-      <!-- PRIORITY #1: Comprehensive Prediction & Remedies Dossier -->
+      <!-- Comprehensive Prediction & Remedies Dossier Panel -->
       <div class="card-panel col-span-2" id="resultCard" style="display:none;">
         <div class="card-header">
           <div class="card-title" id="resultTitle">
             <span>🔮 Comprehensive Prediction & Remedies Dossier</span>
           </div>
+        </div>
+
+        <!-- Section Navigation Pills for Large Prediction Reports -->
+        <div class="report-nav-bar">
+          <span class="report-nav-pill active" onclick="scrollToReportSection('resultText')">Top</span>
+          <span class="report-nav-pill" onclick="sendQuickPrompt('Tell me more about section 1: Domain Overview')">1. Domain Overview</span>
+          <span class="report-nav-pill" onclick="sendQuickPrompt('Tell me more about section 2: Planetary Analysis')">2. Planetary Analysis</span>
+          <span class="report-nav-pill" onclick="sendQuickPrompt('Tell me more about section 3: Timing & Dasha')">3. Dasha Trends</span>
+          <span class="report-nav-pill" onclick="sendQuickPrompt('Tell me more about section 5: Vedic Remedies')">5. Remedies & Poojas</span>
         </div>
 
         <div class="report-console" id="resultText">Synthesizing maximum-detail predictions and remedies...</div>
@@ -862,8 +950,8 @@
         </div>
       </div>
 
-      <!-- Digital Mala & Audio Beeja Mantra Player -->
-      <div class="card-panel col-span-2">
+      <!-- Tools Section: Digital Mala & 36 Gunas Compatibility -->
+      <div class="card-panel col-span-2" id="toolsCard">
         <div class="card-header">
           <div class="card-title">
             <span>📿 Digital Mala & Audio Beeja Mantra Chanting Guide</span>
@@ -1038,6 +1126,11 @@
       if (currentFacts) {
         setChartStyle(currentStyle);
       }
+    }
+
+    function scrollToReportSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
 
     function generateNorthIndianSvg(ascSignIdx, houseOccupants) {
@@ -1305,6 +1398,10 @@
         return;
       }
 
+      const btnGen = document.getElementById('btnGenerate');
+      btnGen.disabled = true;
+      btnGen.innerHTML = `<div class="loading-spinner"></div><span>Calculating Ephemeris & Synthesizing...</span>`;
+
       const year = parseInt(document.getElementById('year').value);
       const month = parseInt(document.getElementById('month').value);
       const day = parseInt(document.getElementById('day').value);
@@ -1368,6 +1465,9 @@
         `6. STRATEGIC ACTIONABLE SUMMARY & TIMING GUIDANCE FOR YEAR ${targetVarshaphalYear}`;
 
       const aiResult = await fetchGeminiWithFailover(promptText);
+
+      btnGen.disabled = false;
+      btnGen.innerHTML = `<span>Generate Chart & Predictions</span><span>✦</span>`;
 
       if (aiResult.success) {
         document.getElementById('resultText').innerText = aiResult.text;
