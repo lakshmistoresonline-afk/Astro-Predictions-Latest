@@ -1659,6 +1659,11 @@
       return ascIdx;
     }
 
+    function getLangDict() {
+      const selectedLang = document.getElementById('languageSelect') ? document.getElementById('languageSelect').value : 'English';
+      return TRANSLATIONS[selectedLang] || TRANSLATIONS.English;
+    }
+
     function generateNorthIndianSvg(ascSignIdx, houseOccupants) {
       const dict = getLangDict();
       const targetAsc = getDivisionalAscendant(ascSignIdx, currentDivisional);
