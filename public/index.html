@@ -1330,6 +1330,45 @@
       return { success: false };
     }
 
+    function validateBirthForm() {
+      const name = document.getElementById('name').value.trim();
+      if (!name) {
+        alert('Please enter full birth name.');
+        return false;
+      }
+      const year = parseInt(document.getElementById('year').value);
+      if (isNaN(year) || year < 1900 || year > 2100) {
+        alert('Please enter a valid birth year (1900-2100).');
+        return false;
+      }
+      const month = parseInt(document.getElementById('month').value);
+      if (isNaN(month) || month < 1 || month > 12) {
+        alert('Please enter a valid birth month (1-12).');
+        return false;
+      }
+      const day = parseInt(document.getElementById('day').value);
+      if (isNaN(day) || day < 1 || day > 31) {
+        alert('Please enter a valid birth day (1-31).');
+        return false;
+      }
+      const hour = parseInt(document.getElementById('hour').value);
+      if (isNaN(hour) || hour < 0 || hour > 23) {
+        alert('Please enter a valid birth hour (0-23).');
+        return false;
+      }
+      const minute = parseInt(document.getElementById('minute').value);
+      if (isNaN(minute) || minute < 0 || minute > 59) {
+        alert('Please enter a valid birth minute (0-59).');
+        return false;
+      }
+      const city = document.getElementById('birthCity').value.trim();
+      if (!city) {
+        alert('Please enter a birthplace/city.');
+        return false;
+      }
+      return true;
+    }
+
     async function calculateAndPredict() {
       if (!validateBirthForm()) return;
 
