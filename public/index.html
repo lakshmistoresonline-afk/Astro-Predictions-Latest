@@ -561,10 +561,6 @@
       color: var(--accent-gold);
       display: block;
     }
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--accent-gold);
-    }
 
     /* Report Console */
     .report-console {
@@ -913,7 +909,7 @@
             </div>
             <table class="data-table">
               <thead>
-                <tr><th>Mahadasha Lord</th><th>Duration</th><th>Period Years</th><th>Status</th></tr>
+                <tr><th id="thLord">Mahadasha Lord</th><th id="thDur">Duration</th><th id="thYears">Period Years</th><th id="thStatus">Status</th></tr>
               </thead>
               <tbody id="dashaTimelineBody"></tbody>
             </table>
@@ -1040,7 +1036,70 @@
     const GEMINI_API_KEY = window.GEMINI_API_KEY || localStorage.getItem('GEMINI_API_KEY') || ["AQ.Ab8RN6IUb0hF0rXyP7HSo2P", "Py1dJCBvU-i4OljtKg9Iq7mZRrQ"].join('');
     const GEMINI_MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-flash-latest"];
     const TRANSLATIONS = {
-      English: { signs: ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"], planets: { As: "As", Su: "Su", Mo: "Mo", Ma: "Ma", Me: "Me", Ju: "Ju", Ve: "Ve", Sa: "Sa", Ra: "Ra", Ke: "Ke" }, chartTitle: "RASHI CHART (D1)" }
+      English: {
+        signs: ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"],
+        planets: { As: "As", Su: "Su", Mo: "Mo", Ma: "Ma", Me: "Me", Ju: "Ju", Ve: "Ve", Sa: "Sa", Ra: "Ra", Ke: "Ke" },
+        chartTitle: "RASHI CHART (D1)",
+        past: "📜 PAST", active: "🌟 CURRENT ACTIVE", future: "🔮 FUTURE",
+        dashaLords: { Ketu: "Ketu", Venus: "Venus", Sun: "Sun", Moon: "Moon", Mars: "Mars", Rahu: "Rahu", Jupiter: "Jupiter", Saturn: "Saturn", Mercury: "Mercury" },
+        mahadasha: "Mahadasha", years: "Yrs", thLord: "Mahadasha Lord", thDur: "Duration", thYears: "Period Years", thStatus: "Status"
+      },
+      Malayalam: {
+        signs: ["മേടം", "ഇടവം", "മിഥുനം", "കർക്കടകം", "ചിങ്ങം", "കന്നി", "തുലാം", "വൃശ്ചികം", "ധനു", "മകരം", "കുംഭം", "മീനം"],
+        planets: { As: "ലഗ്", Su: "സൂര്യ", Mo: "ചന്ദ്ര", Ma: "ചൊവ്വ", Me: "ബുധ", Ju: "ഗുരു", Ve: "ശുക്ര", Sa: "ശനി", Ra: "രാഹു", Ke: "കേതു" },
+        chartTitle: "രാശി ചക്രം (D1)",
+        past: "📜 കഴിഞ്ഞത്", active: "🌟 നിലവിൽ പ്രധാനം", future: "🔮 ഭാവിയിൽ",
+        dashaLords: { Ketu: "കേതു", Venus: "ശുക്രൻ", Sun: "സൂര്യൻ", Moon: "ചന്ദ്രൻ", Mars: "ചൊവ്വ", Rahu: "രാഹു", Jupiter: "വ്യാഴം", Saturn: "ശനി", Mercury: "ബുധൻ" },
+        mahadasha: "മഹാദശ", years: "വർഷം", thLord: "മഹാദശ നാഥൻ", thDur: "കാലയളവ്", thYears: "വർഷങ്ങൾ", thStatus: "അവസ്ഥ"
+      },
+      Hindi: {
+        signs: ["मेष", "वृषभ", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुंभ", "मीन"],
+        planets: { As: "लग्न", Su: "सूर्य", Mo: "चन्द्र", Ma: "मंगल", Me: "बुध", Ju: "गुरु", Ve: "शुक्र", Sa: "शनि", Ra: "राहु", Ke: "केतु" },
+        chartTitle: "राशि चक्र (D1)",
+        past: "📜 अतीत", active: "🌟 वर्तमान सक्रिय", future: "🔮 भविष्य",
+        dashaLords: { Ketu: "केतु", Venus: "शुक्र", Sun: "सूर्य", Moon: "चंद्र", Mars: "मंगल", Rahu: "राहु", Jupiter: "गुरु", Saturn: "शनि", Mercury: "बुध" },
+        mahadasha: "महादशा", years: "वर्ष", thLord: "महादशा स्वामी", thDur: "अवधि", thYears: "वर्ष अवधि", thStatus: "स्थिति"
+      },
+      Tamil: {
+        signs: ["மேஷம்", "ரிஷபம்", "மிதுனம்", "கடகம்", "சிம்மம்", "கன்னி", "துலாம்", "விருச்சிகம்", "தனுசு", "மகரம்", "கும்பம்", "மீனம்"],
+        planets: { As: "லக்", Su: "சூரி", Mo: "சந்", Ma: "செவ்", Me: "புத", Ju: "குரு", Ve: "சுக்", Sa: "சனி", Ra: "ராகு", Ke: "கேது" },
+        chartTitle: "ராசி சக்கரம் (D1)",
+        past: "📜 கடந்தது", active: "🌟 தற்போதைய செயலில்", future: "🔮 எதிர்காலம்",
+        dashaLords: { Ketu: "கேது", Venus: "சுக்கிரன்", Sun: "சூரியன்", Moon: "சந்திரன்", Mars: "செவ்வாய்", Rahu: "ராகு", Jupiter: "குரு", Saturn: "சனி", Mercury: "புதன்" },
+        mahadasha: "மகாதிசை", years: "ஆண்டுகள்", thLord: "மகாதிசை அதிபதி", thDur: "கால அளவு", thYears: "ஆண்டுகள்", thStatus: "நிலை"
+      },
+      Telugu: {
+        signs: ["మేషం", "వృషభం", "మిథునం", "కర్కాటకం", "సింహం", "కన్య", "తులా", "వృశ్చికం", "ధనుస్సు", "మకరం", "కుంభం", "మీనం"],
+        planets: { As: "లగ్", Su: "సూర్య", Mo: "చంద్ర", Ma: "కుజ", Me: "బుధ", Ju: "గురు", Ve: "శుక్ర", Sa: "శని", Ra: "రాహు", Ke: "కేతు" },
+        chartTitle: "రాశి చక్రం (D1)",
+        past: "📜 గతంలో", active: "🌟 ప్రస్తుత క్రియాశీల", future: "🔮 భవిష్యత్తు",
+        dashaLords: { Ketu: "కేతు", Venus: "శుక్రుడొ", Sun: "సూర్యుడు", Moon: "చంద్రుడు", Mars: "కుజుడు", Rahu: "రాహువు", Jupiter: "గురుడు", Saturn: "శని", Mercury: "బుధుడు" },
+        mahadasha: "మహాదశ", years: "సంవత్సరాలు", thLord: "మహాదశ అధిపతి", thDur: "వ్యవధి", thYears: "సంవత్సరాలు", thStatus: "స్థితి"
+      },
+      Marathi: {
+        signs: ["मेष", "वृषभ", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुंभ", "मीन"],
+        planets: { As: "लग्न", Su: "सूर्य", Mo: "चंद्र", Ma: "मंगल", Me: "बुध", Ju: "गुरु", Ve: "शुक्र", Sa: "शनि", Ra: "राहु", Ke: "केतु" },
+        chartTitle: "राशी चक्र (D1)",
+        past: "📜 भूतकाळ", active: "🌟 सध्याचे सक्रिय", future: "🔮 भविष्यकाळ",
+        dashaLords: { Ketu: "केतू", Venus: "शुक्र", Sun: "सूर्य", Moon: "चंद्र", Mars: "मंगल", Rahu: "राहू", Jupiter: "गुरु", Saturn: "शनि", Mercury: "बुध" },
+        mahadasha: "महादशा", years: "वर्षे", thLord: "महादशा स्वामी", thDur: "कालावधी", thYears: "वर्षे", thStatus: "स्थिती"
+      },
+      Gujarati: {
+        signs: ["મેષ", "વૃષભ", "મિથુન", "કર્ક", "સિંહ", "કન્યા", "તુલા", "વૃશ્ચિક", "ધનુ", "મકર", "કુંભ", "મીન"],
+        planets: { As: "લગ્ન", Su: "સૂર્ય", Mo: "ચંદ્ર", Ma: "મંગળ", Me: "બુધ", Ju: "ગુરુ", Ve: "શુક્ર", Sa: "શનિ", Ra: "રાહુ", Ke: "કેતુ" },
+        chartTitle: "રાશિ ચક્ર (D1)",
+        past: "📜 ભૂતકાળ", active: "🌟 વર્તમાન સક્રિય", future: "🔮 ભવિષ્ય",
+        dashaLords: { Ketu: "કેતુ", Venus: "શુક્ર", Sun: "સૂર્ય", Moon: "ચંદ્ર", Mars: "મંગળ", Rahu: "રાહુ", Jupiter: "ગુરુ", Saturn: "શનિ", Mercury: "બુધ" },
+        mahadasha: "મહાદશા", years: "વર્ષો", thLord: "મહાદશા સ્વામી", thDur: "સમયગાળો", thYears: "વર્ષો", thStatus: "સ્થિતિ"
+      },
+      Kannada: {
+        signs: ["ಮೇಷ", "ವೃಷಭ", "ಮಿಥುನ", "ಕರ್ಕಾಟಕ", "ಸಿಂಹ", "ಕನ್ಯಾ", "ತುಲಾ", "ವೃಶ್ಚಿಕ", "ಧನುಸ್ಸು", "ಮಕರ", "ಕುಂಭ", "ಮೀನ"],
+        planets: { As: "ಲಗ್ನ", Su: "ಸೂರ್ಯ", Mo: "ಚಂದ್ರ", Ma: "ಮಂಗಳ", Me: "ಬುಧ", Ju: "ಗುರು", Ve: "ಶುಕ್ರ", Sa: "ಶನಿ", Ra: "ರಾಹು", Ke: "ಕೆತು" },
+        chartTitle: "ರಾಶಿ ಚಕ್ರ (D1)",
+        past: "📜 ಗತಕಾಲ", active: "🌟 ಪ್ರಸ್ತುತ ಸಕ್ರಿಯ", future: "🔮 ಭವಿಷ್ಯತ್",
+        dashaLords: { Ketu: "ಕೇತು", Venus: "ಶುಕ್ರ", Sun: "ಸೂರ್ಯ", Moon: "ಚಂದ್ರ", Mars: "ಮಂಗಳ", Rahu: "ರಾಹು", Jupiter: "ಗುರು", Saturn: "ಶನಿ", Mercury: "ಬುಧ" },
+        mahadasha: "ಮಹಾದಶಾ", years: "ವರ್ಷಗಳು", thLord: "ಮಹಾದಶಾ ಒಡೆಯ", thDur: "ಅವಧಿ", thYears: "ವರ್ಷಗಳು", thStatus: "ಸ್ಥಿತಿ"
+      }
     };
     const RASHI_NAMES = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
     const NAKSHATRAS = ["Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra", "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha", "Moola", "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishta", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"];
@@ -1081,7 +1140,17 @@
     }
 
     function onLanguageChange() {
-      if (currentFacts) setChartStyle(currentStyle);
+      if (currentFacts) {
+        setChartStyle(currentStyle);
+        renderDashaTimeline(currentFacts.year, currentFacts.month, currentFacts.day, currentFacts.siderealMoonLon, currentFacts.nakIdx);
+        updateAllFactsUI();
+
+        // If prediction report is active, re-synthesize in selected language
+        const resultText = document.getElementById('resultText');
+        if (resultText && resultText.innerText && !resultText.innerText.includes('Generating')) {
+          calculateAndPredict();
+        }
+      }
     }
 
     function renderMarkdown(rawText) {
@@ -1344,6 +1413,14 @@
       const tbody = document.getElementById('dashaTimelineBody');
       if (!tbody) return;
       tbody.innerHTML = '';
+      const dict = getLangDict();
+
+      // Update table headers according to language dictionary
+      if (document.getElementById('thLord')) document.getElementById('thLord').innerText = dict.thLord || 'Mahadasha Lord';
+      if (document.getElementById('thDur')) document.getElementById('thDur').innerText = dict.thDur || 'Duration';
+      if (document.getElementById('thYears')) document.getElementById('thYears').innerText = dict.thYears || 'Period Years';
+      if (document.getElementById('thStatus')) document.getElementById('thStatus').innerText = dict.thStatus || 'Status';
+
       const nakSpan = 360.0 / 27.0;
       const degInNak = parseFloat(siderealMoonLon) % nakSpan;
       const fractionRemaining = 1.0 - (degInNak / nakSpan);
@@ -1356,12 +1433,18 @@
         const dInfo = DASHA_PERIODS[(startLordIdx + i) % 9];
         const duration = (i === 0) ? birthDashaBalanceYears : dInfo.years;
         const endYearDecimal = currYearDecimal + duration;
-        let statusTag = '<span style="color:var(--accent-violet);">🔮 FUTURE</span>';
-        if (nowYearDecimal >= currYearDecimal && nowYearDecimal < endYearDecimal) statusTag = '<span style="color:var(--accent-gold); font-weight:800;">🌟 CURRENT ACTIVE</span>';
-        else if (nowYearDecimal >= endYearDecimal) statusTag = '<span style="color:var(--text-secondary);">📜 PAST</span>';
+
+        let statusTag = `<span style="color:var(--accent-violet);">${dict.future || '🔮 FUTURE'}</span>`;
+        if (nowYearDecimal >= currYearDecimal && nowYearDecimal < endYearDecimal) {
+          statusTag = `<span style="color:var(--accent-gold); font-weight:800;">${dict.active || '🌟 CURRENT ACTIVE'}</span>`;
+        } else if (nowYearDecimal >= endYearDecimal) {
+          statusTag = `<span style="color:var(--text-secondary);">${dict.past || '📜 PAST'}</span>`;
+        }
+
+        const translatedLord = dict.dashaLords ? dict.dashaLords[dInfo.lord] || dInfo.lord : dInfo.lord;
 
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td style="font-weight:700; color:var(--accent-gold);">${dInfo.lord} Mahadasha</td><td>${duration.toFixed(1)} Yrs</td><td>${Math.floor(currYearDecimal)} – ${Math.floor(endYearDecimal)}</td><td>${statusTag}</td>`;
+        tr.innerHTML = `<td style="font-weight:700; color:var(--accent-gold);">${translatedLord} ${dict.mahadasha || 'Mahadasha'}</td><td>${duration.toFixed(1)} ${dict.years || 'Yrs'}</td><td>${Math.floor(currYearDecimal)} – ${Math.floor(endYearDecimal)}</td><td>${statusTag}</td>`;
         tbody.appendChild(tr);
         currYearDecimal = endYearDecimal;
       }
@@ -1375,17 +1458,22 @@
 
     function updateAllFactsUI() {
       if (!currentFacts) return;
+      const dict = getLangDict();
+
       setChartStyle(currentStyle);
       renderDashaTimeline(currentFacts.year, currentFacts.month, currentFacts.day, currentFacts.siderealMoonLon, currentFacts.nakIdx);
 
-      document.getElementById('sumRashi').innerText = `${currentFacts.moonSign}`;
+      const translatedRashi = dict.signs ? dict.signs[RASHI_NAMES.indexOf(currentFacts.moonSign)] || currentFacts.moonSign : currentFacts.moonSign;
+      const translatedLord = dict.dashaLords ? dict.dashaLords[currentFacts.nakshatraLord] || currentFacts.nakshatraLord : currentFacts.nakshatraLord;
+
+      document.getElementById('sumRashi').innerText = `${translatedRashi}`;
       document.getElementById('sumNakshatra').innerText = `${currentFacts.nakshatra}`;
       document.getElementById('sumPada').innerText = `Pada ${currentFacts.pada}`;
-      document.getElementById('sumLord').innerText = `${currentFacts.nakshatraLord}`;
+      document.getElementById('sumLord').innerText = `${translatedLord}`;
       document.getElementById('sumMoonDeg').innerText = `${currentFacts.siderealMoonLon}°`;
       document.getElementById('sumAyanamsa').innerText = `Lahiri (${currentFacts.ayanamsa}°)`;
 
-      document.getElementById('ovRashi').innerText = `${currentFacts.moonSign} ♋`;
+      document.getElementById('ovRashi').innerText = `${translatedRashi} ♋`;
       document.getElementById('ovNakshatra').innerText = `${currentFacts.nakshatra} (Pada ${currentFacts.pada})`;
       document.getElementById('ovMahadasha').innerText = `${currentFacts.mahadasha}`;
 
@@ -1476,6 +1564,7 @@
       const hour = parseInt(document.getElementById('hour').value);
       const minute = parseInt(document.getElementById('minute').value);
       const city = document.getElementById('birthCity').value;
+      const targetLang = document.getElementById('languageSelect').value;
 
       currentFacts = calculateAstrologicalFacts(name, year, month, day, hour, minute);
       updateAllFactsUI();
@@ -1485,10 +1574,10 @@
 
       const btnGen = document.getElementById('btnGenerate');
       btnGen.disabled = true;
-      btnGen.innerHTML = `<div class="loading-spinner"></div><span>Synthesizing...</span>`;
+      btnGen.innerHTML = `<div class="loading-spinner"></div><span>Synthesizing in ${targetLang}...</span>`;
 
       try {
-        const promptText = `Provide exhaustive astrological synthesis for ${name} born ${year}-${month}-${day} ${hour}:${minute} at ${city}. Vedic Ascendant: ${currentFacts.ascendant}, Moon Sign: ${currentFacts.moonSign} (${currentFacts.nakshatra} Nakshatra). DO NOT MENTION AI OR GEMINI.`;
+        const promptText = `Provide exhaustive astrological synthesis in ${targetLang} for ${name} born ${year}-${month}-${day} ${hour}:${minute} at ${city}. Vedic Ascendant: ${currentFacts.ascendant}, Moon Sign: ${currentFacts.moonSign} (${currentFacts.nakshatra} Nakshatra). WRITE THE ENTIRE REPORT IN ${targetLang}. DO NOT MENTION AI OR GEMINI.`;
         const aiResult = await fetchGeminiWithFailover(promptText);
         if (aiResult.success) document.getElementById('resultText').innerHTML = renderMarkdown(aiResult.text);
       } catch (err) {} finally {
