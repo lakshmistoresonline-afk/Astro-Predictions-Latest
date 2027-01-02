@@ -1433,10 +1433,17 @@
       let currYearDecimal = birthYear + (birthMonth - 1) / 12 + birthDay / 365;
       const nowYearDecimal = new Date().getFullYear();
 
-      for (let i = 0; i < 9; i++) {
+      // Complete 120-Year Arc (10 rows including final partial cycle to exact 120y boundary)
+      const target120Year = birthYear + 120;
+      for (let i = 0; i < 10; i++) {
         const dInfo = DASHA_PERIODS[(startLordIdx + i) % 9];
-        const duration = (i === 0) ? birthDashaBalanceYears : dInfo.years;
-        const endYearDecimal = currYearDecimal + duration;
+        let duration = (i === 0) ? birthDashaBalanceYears : dInfo.years;
+        let endYearDecimal = currYearDecimal + duration;
+
+        if (endYearDecimal > target120Year) {
+          endYearDecimal = target120Year;
+          duration = endYearDecimal - currYearDecimal;
+        }
 
         let statusTag = `<span style="color:var(--accent-violet);">${dict.future || '🔮 FUTURE'}</span>`;
         if (nowYearDecimal >= currYearDecimal && nowYearDecimal < endYearDecimal) {
@@ -1446,11 +1453,14 @@
         }
 
         const translatedLord = dict.dashaLords ? dict.dashaLords[dInfo.lord] || dInfo.lord : dInfo.lord;
+        const balanceSuffix = (i === 0) ? ` (Balance at Birth)` : '';
 
         const tr = document.createElement('tr');
-        tr.innerHTML = `<td style="font-weight:700; color:var(--accent-gold);">${translatedLord} ${dict.mahadasha || 'Mahadasha'}</td><td>${duration.toFixed(1)} ${dict.years || 'Yrs'}</td><td>${Math.floor(currYearDecimal)} – ${Math.floor(endYearDecimal)}</td><td>${statusTag}</td>`;
+        tr.innerHTML = `<td style="font-weight:700; color:var(--accent-gold);">${translatedLord} ${dict.mahadasha || 'Mahadasha'}</td><td>${duration.toFixed(1)} ${dict.years || 'Yrs'}${balanceSuffix}</td><td>${Math.floor(currYearDecimal)} – ${Math.floor(endYearDecimal)}</td><td>${statusTag}</td>`;
         tbody.appendChild(tr);
+
         currYearDecimal = endYearDecimal;
+        if (currYearDecimal >= target120Year) break;
       }
     }
 
