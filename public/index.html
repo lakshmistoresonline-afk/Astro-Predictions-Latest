@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Astrovision v6 — Premium Cosmic Intelligence Platform</title>
+  <title>Astrovision v6 — Professional Astrology Intelligence Platform</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,6 +38,10 @@
 
     body {
       background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 85% 65%, rgba(197, 164, 109, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(141, 128, 214, 0.06) 0%, transparent 50%);
       color: var(--text-primary);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       min-height: 100vh;
@@ -58,6 +62,7 @@
     .sidebar-nav {
       width: 250px;
       background-color: var(--bg-secondary);
+      background-image: radial-gradient(circle at 50% 100%, rgba(141, 128, 214, 0.08) 0%, transparent 70%);
       border-right: 1px solid var(--border-color);
       display: flex;
       flex-direction: column;
@@ -86,7 +91,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       color: var(--accent-gold);
       flex-shrink: 0;
     }
@@ -141,7 +146,7 @@
     .menu-icon {
       font-size: 1.1rem;
       width: 20px;
-      text-align: center;
+      text-anchor: center;
     }
 
     /* Main Workspace Container */
@@ -263,13 +268,9 @@
       gap: 1.1rem;
     }
 
-    .col-span-full {
-      grid-column: 1 / -1;
-    }
-
     /* Cards */
     .card-panel {
-      background-color: var(--surface-card);
+      background: linear-gradient(145deg, rgba(21, 29, 50, 0.96) 0%, rgba(16, 23, 42, 0.96) 100%);
       border: 1px solid var(--border-color);
       border-radius: 16px;
       padding: 1.6rem;
@@ -342,6 +343,69 @@
       font-weight: 600;
       margin-top: 0.35rem;
       display: none;
+    }
+
+    /* Dynamic Geocoding Dropdown Results */
+    .city-search-results {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--accent-gold);
+      border-radius: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 50;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      display: none;
+    }
+
+    .city-search-item {
+      padding: 0.7rem 1rem;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .city-search-item:hover {
+      background-color: var(--bg-secondary);
+      color: var(--accent-gold);
+    }
+
+    .city-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .city-pill {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 0.25rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .city-pill:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .location-info-badge {
+      background: rgba(141, 128, 214, 0.12);
+      border: 1px solid rgba(141, 128, 214, 0.3);
+      color: var(--accent-violet);
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 0.4rem;
     }
 
     /* Buttons */
@@ -496,7 +560,7 @@
       border-radius: 14px;
       padding: 1.8rem;
       line-height: 1.85;
-      font-size: 0.98rem;
+      font-size: 1rem;
       color: var(--text-primary);
       word-break: break-word;
     }
@@ -624,15 +688,15 @@
       </div>
 
       <nav class="sidebar-menu">
-        <div class="menu-item active" onclick="switchWorkspace('overview', this)"><span class="menu-icon">🏠</span><span>Overview</span></div>
-        <div class="menu-item" onclick="switchWorkspace('birthChart', this)"><span class="menu-icon">☸</span><span>Birth Chart</span></div>
-        <div class="menu-item" onclick="switchWorkspace('dashaTransits', this)"><span class="menu-icon">⌛</span><span>Dasha & Transits</span></div>
-        <div class="menu-item" onclick="switchWorkspace('predictions', this)"><span class="menu-icon">🔮</span><span>Predictions</span></div>
-        <div class="menu-item" onclick="switchWorkspace('prashnam', this)"><span class="menu-icon">❓</span><span>Prashnam</span></div>
-        <div class="menu-item" onclick="switchWorkspace('assistant', this)"><span class="menu-icon">💬</span><span>AI Assistant</span></div>
-        <div class="menu-item" onclick="switchWorkspace('toolsMala', this)"><span class="menu-icon">📿</span><span>Tools & Mala</span></div>
-        <div class="menu-item" onclick="switchWorkspace('kundaliMatching', this)"><span class="menu-icon">💑</span><span>Kundali Matching</span></div>
-        <div class="menu-item" onclick="switchWorkspace('reportsHistory', this)"><span class="menu-icon">📜</span><span>Reports & History</span></div>
+        <div class="menu-item" id="nav-overview" onclick="switchWorkspace('overview', this)"><span class="menu-icon">🏠</span><span>Overview</span></div>
+        <div class="menu-item active" id="nav-birthChart" onclick="switchWorkspace('birthChart', this)"><span class="menu-icon">☸</span><span>Birth Chart</span></div>
+        <div class="menu-item" id="nav-dashaTransits" onclick="switchWorkspace('dashaTransits', this)"><span class="menu-icon">⌛</span><span>Dasha & Transits</span></div>
+        <div class="menu-item" id="nav-predictions" onclick="switchWorkspace('predictions', this)"><span class="menu-icon">🔮</span><span>Predictions</span></div>
+        <div class="menu-item" id="nav-prashnam" onclick="switchWorkspace('prashnam', this)"><span class="menu-icon">❓</span><span>Prashnam</span></div>
+        <div class="menu-item" id="nav-assistant" onclick="switchWorkspace('assistant', this)"><span class="menu-icon">💬</span><span>AI Assistant</span></div>
+        <div class="menu-item" id="nav-toolsMala" onclick="switchWorkspace('toolsMala', this)"><span class="menu-icon">📿</span><span>Tools & Mala</span></div>
+        <div class="menu-item" id="nav-kundaliMatching" onclick="switchWorkspace('kundaliMatching', this)"><span class="menu-icon">💑</span><span>Kundali Matching</span></div>
+        <div class="menu-item" id="nav-reportsHistory" onclick="switchWorkspace('reportsHistory', this)"><span class="menu-icon">📜</span><span>Reports & History</span></div>
       </nav>
     </aside>
 
@@ -641,10 +705,10 @@
       <!-- Top Utility Header Bar -->
       <div class="top-bar">
         <div class="profile-chip">
-          <div class="profile-avatar">S</div>
+          <div class="profile-avatar" id="topProfileAvatar">S</div>
           <div>
-            <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-primary);" id="topProfileName">Subramanian T S</div>
-            <div style="font-size: 0.75rem; color: var(--text-secondary);" id="topProfileMeta">28 Sep 1986, 16:30 IST • Palakkad, Kerala</div>
+            <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-primary);" id="topProfileName">No Active Profile Selected</div>
+            <div style="font-size: 0.75rem; color: var(--text-secondary);" id="topProfileMeta">Enter birth details below to calculate chart</div>
           </div>
         </div>
 
@@ -669,7 +733,7 @@
       <div class="workspace-content">
 
         <!-- WORKSPACE 1: OVERVIEW -->
-        <div class="workspace-view active" id="view-overview">
+        <div class="workspace-view" id="view-overview">
           <div class="grid-4col" style="margin-bottom: 1.5rem;">
             <div class="summary-card">
               <div class="summary-label">Janma Rashi</div>
@@ -723,8 +787,8 @@
           </div>
         </div>
 
-        <!-- WORKSPACE 2: BIRTH CHART -->
-        <div class="workspace-view" id="view-birthChart">
+        <!-- WORKSPACE 2: BIRTH CHART (INITIAL ENTRY VIEW FOR NEW USERS) -->
+        <div class="workspace-view active" id="view-birthChart">
           <div class="grid-2col">
             <!-- Form Card Panel -->
             <div class="card-panel" id="formPanel">
@@ -758,6 +822,23 @@
                 <label class="field-label" for="birthCity">Birthplace / City *</label>
                 <input type="text" id="birthCity" class="field-input" value="Palakkad, Kerala, India" oninput="onBirthCityInput()">
                 <div class="location-info-badge" id="locationInfoBadge">📍 Coordinates: 10.7867° N, 76.6548° E | Timezone: IST (UTC+5:30)</div>
+              </div>
+
+              <div class="field-group grid-2col">
+                <div>
+                  <label class="field-label" for="domain">Prediction Domain</label>
+                  <select id="domain" class="field-select">
+                    <option value="LIFETIME_TRAJECTORY" selected>🌟 FULL LIFETIME TRAJECTORY (Birth to End of Life)</option>
+                    <option value="CAREER">CAREER (Executive Authority & Karma)</option>
+                    <option value="FINANCE">FINANCE (Accumulated Assets & Wealth)</option>
+                    <option value="BUSINESS">BUSINESS (Commerce & Partnerships)</option>
+                    <option value="MARRIAGE">MARRIAGE (Spouse & Marital Harmony)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="targetVarshaphalYear">Target Year</label>
+                  <input type="number" id="targetVarshaphalYear" class="field-input" value="2027">
+                </div>
               </div>
 
               <button class="btn-cta" id="btnGenerate" onclick="calculateAndPredict()">
@@ -955,16 +1036,19 @@
 
     function switchWorkspace(viewId, el) {
       document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
-      if (el) el.classList.add('active');
+      if (el) {
+        el.classList.add('active');
+      } else {
+        const targetNav = document.getElementById(`nav-${viewId}`);
+        if (targetNav) targetNav.classList.add('active');
+      }
       document.querySelectorAll('.workspace-view').forEach(v => v.classList.remove('active'));
       const targetView = document.getElementById(`view-${viewId}`);
       if (targetView) targetView.classList.add('active');
     }
 
     function switchWorkspaceByName(viewId) {
-      document.querySelectorAll('.workspace-view').forEach(v => v.classList.remove('active'));
-      const targetView = document.getElementById(`view-${viewId}`);
-      if (targetView) targetView.classList.add('active');
+      switchWorkspace(viewId, null);
     }
 
     function getLangDict() {
@@ -996,7 +1080,54 @@
 
     function setDivisionalChart(divType) {
       currentDivisional = divType;
+      document.querySelectorAll('#kundaliCard .segmented-control button').forEach(b => {
+        if (b.id.startsWith('btnDiv')) b.classList.remove('active');
+      });
+      const activeBtn = document.getElementById(`btnDiv${divType}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const titleMap = { D1: "Rashi Chart (D1)", D9: "Navamsha Chart (D9)", D10: "Dashamsha Chart (D10)", D60: "Shashtiamsha Chart (D60)" };
+      const titleEl = document.getElementById('kundaliTitle');
+      if (titleEl) titleEl.innerText = `☸ ${titleMap[divType] || divType + ' Chart'}`;
+
       if (currentFacts) setChartStyle(currentStyle);
+    }
+
+    function generateNorthIndianSvg(ascSignIdx, houseOccupants) {
+      const dict = getLangDict();
+      const targetAsc = getDivisionalAscendant(ascSignIdx, currentDivisional);
+      let svg = `<svg width="100%" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="background:#10172A; border-radius:14px; border:1px solid #28334B; max-width: 360px; height: auto;">
+        <rect x="10" y="10" width="380" height="380" fill="#10172A" stroke="#C5A46D" stroke-width="2" />
+        <line x1="10" y1="10" x2="390" y2="390" stroke="#28334B" stroke-width="1.2" />
+        <line x1="390" y1="10" x2="10" y2="390" stroke="#28334B" stroke-width="1.2" />
+        <polygon points="200,10 390,200 200,390 10,200" fill="none" stroke="#C5A46D" stroke-width="1.8" />`;
+
+      for (let h = 1; h <= 12; h++) {
+        const signNum = (targetAsc + h - 2) % 12 + 1;
+        const pos = HOUSE_POSITIONS[h];
+
+        svg += `<circle cx="${pos.sx}" cy="${pos.sy - 3}" r="11" fill="#1C2540" stroke="#8D80D6" stroke-width="1" />
+          <text x="${pos.sx}" y="${pos.sy + 1}" fill="#8D80D6" font-size="11" font-weight="700" font-family="monospace" text-anchor="middle">${signNum}</text>`;
+
+        const occupants = houseOccupants[h] || [];
+        if (occupants.length > 0) {
+          const yStart = pos.cy - 4;
+          svg += `<foreignObject x="${pos.cx - 55}" y="${yStart - 12}" width="110" height="35">
+            <div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center; font-family:sans-serif;">
+              ${occupants.map(p => {
+                const translatedPlanet = dict.planets[p] || p;
+                return `<span class="planet-badge p-${p}">${translatedPlanet}</span>`;
+              }).join(' ')}
+            </div>
+          </foreignObject>`;
+        }
+      }
+
+      svg += `<rect x="110" y="185" width="180" height="30" rx="6" fill="#090E1B" stroke="#C5A46D" stroke-width="1.2" />
+        <text x="200" y="205" fill="#C5A46D" font-size="11" font-weight="700" font-family="'Space Grotesk', sans-serif" text-anchor="middle">${currentDivisional} - ${dict.chartTitle}</text>
+      </svg>`;
+
+      return svg;
     }
 
     function generateSouthIndianSvg(ascSignIdx, houseOccupants) {
@@ -1027,7 +1158,10 @@
         if (occupants.length > 0) {
           svg += `<foreignObject x="${box.cx - 50}" y="${box.cy - 10}" width="100" height="35">
             <div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center; font-family:sans-serif;">
-              ${occupants.map(p => `<span class="planet-badge p-${p}">${p}</span>`).join(' ')}
+              ${occupants.map(p => {
+                const translatedPlanet = dict.planets[p] || p;
+                return `<span class="planet-badge p-${p}">${translatedPlanet}</span>`;
+              }).join(' ')}
             </div>
           </foreignObject>`;
         }
@@ -1038,8 +1172,12 @@
 
     function setChartStyle(style) {
       currentStyle = style;
+      document.getElementById('btnNorth').classList.toggle('active', style === 'north');
+      document.getElementById('btnSouth').classList.toggle('active', style === 'south');
       if (currentFacts) {
-        document.getElementById('kundaliSvgContainer').innerHTML = generateSouthIndianSvg(currentFacts.ascSignIdx, currentFacts.houseOccupants);
+        document.getElementById('kundaliSvgContainer').innerHTML = (style === 'north')
+          ? generateNorthIndianSvg(currentFacts.ascSignIdx, currentFacts.houseOccupants)
+          : generateSouthIndianSvg(currentFacts.ascSignIdx, currentFacts.houseOccupants);
       }
     }
 
@@ -1129,11 +1267,55 @@
       }
     }
 
+    function updateTopProfileChip(name, dateStr, cityStr) {
+      document.getElementById('topProfileName').innerText = name;
+      document.getElementById('topProfileMeta').innerText = `${dateStr} • ${cityStr}`;
+      document.getElementById('topProfileAvatar').innerText = name ? name.charAt(0).toUpperCase() : "P";
+    }
+
+    function updateAllFactsUI() {
+      if (!currentFacts) return;
+      setChartStyle(currentStyle);
+      renderDashaTimeline(currentFacts.year, currentFacts.month, currentFacts.day, currentFacts.siderealMoonLon, currentFacts.nakIdx);
+
+      document.getElementById('sumRashi').innerText = `${currentFacts.moonSign}`;
+      document.getElementById('sumNakshatra').innerText = `${currentFacts.nakshatra}`;
+      document.getElementById('sumPada').innerText = `Pada ${currentFacts.pada}`;
+      document.getElementById('sumLord').innerText = `${currentFacts.nakshatraLord}`;
+      document.getElementById('sumMoonDeg').innerText = `${currentFacts.siderealMoonLon}°`;
+      document.getElementById('sumAyanamsa').innerText = `Lahiri (${currentFacts.ayanamsa}°)`;
+
+      document.getElementById('ovRashi').innerText = `${currentFacts.moonSign} ♋`;
+      document.getElementById('ovNakshatra').innerText = `${currentFacts.nakshatra} (Pada ${currentFacts.pada})`;
+      document.getElementById('ovMahadasha').innerText = `${currentFacts.mahadasha}`;
+
+      updateTopProfileChip(currentFacts.name, `${currentFacts.day}/${currentFacts.month}/${currentFacts.year}, ${currentFacts.hour}:${currentFacts.minute}`, document.getElementById('birthCity').value);
+    }
+
     window.onload = function() {
-      const name = "Subramanian T S", year = 1986, month = 9, day = 28, hour = 16, minute = 30;
-      currentFacts = calculateAstrologicalFacts(name, year, month, day, hour, minute);
-      setChartStyle('south');
-      renderDashaTimeline(year, month, day, currentFacts.siderealMoonLon, currentFacts.nakIdx);
+      loadSavedBirthProfiles();
+
+      // CASE CHECK: Check if saved active profile exists
+      const profiles = JSON.parse(localStorage.getItem('savedAstroProfiles') || '[]');
+      if (profiles.length > 0) {
+        // Load active profile and open on Overview
+        const p = profiles[0];
+        document.getElementById('name').value = p.name;
+        document.getElementById('year').value = p.year;
+        document.getElementById('month').value = p.month;
+        document.getElementById('day').value = p.day;
+        document.getElementById('hour').value = p.hour;
+        document.getElementById('minute').value = p.minute;
+        selectPresetCity(p.city, p.lat, p.lng, p.tz);
+
+        currentFacts = calculateAstrologicalFacts(p.name, parseInt(p.year), parseInt(p.month), parseInt(p.day), parseInt(p.hour), parseInt(p.minute));
+        updateAllFactsUI();
+        switchWorkspaceByName('overview');
+      } else {
+        // FIRST TIME USER: Open directly on Birth Chart workspace with Form Panel!
+        switchWorkspaceByName('birthChart');
+      }
+
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(e => {});
     };
 
@@ -1149,23 +1331,31 @@
     }
 
     async function calculateAndPredict() {
+      if (!validateBirthForm()) return;
+
       const name = document.getElementById('name').value.trim();
       const year = parseInt(document.getElementById('year').value);
       const month = parseInt(document.getElementById('month').value);
       const day = parseInt(document.getElementById('day').value);
       const hour = parseInt(document.getElementById('hour').value);
       const minute = parseInt(document.getElementById('minute').value);
+      const city = document.getElementById('birthCity').value;
 
       currentFacts = calculateAstrologicalFacts(name, year, month, day, hour, minute);
-      setChartStyle(currentStyle);
-      renderDashaTimeline(year, month, day, currentFacts.siderealMoonLon, currentFacts.nakIdx);
+      updateAllFactsUI();
+
+      // Save Profile Automatically
+      saveBirthProfile();
+
+      // SWITCH WORKSPACE TO OVERVIEW AFTER GENERATE SUBMISSION
+      switchWorkspaceByName('overview');
 
       const btnGen = document.getElementById('btnGenerate');
       btnGen.disabled = true;
       btnGen.innerHTML = `<div class="loading-spinner"></div><span>Synthesizing...</span>`;
 
       try {
-        const promptText = `Provide exhaustive astrological synthesis for ${name} born ${year}-${month}-${day} ${hour}:${minute}. Vedic Ascendant: ${currentFacts.ascendant}, Moon Sign: ${currentFacts.moonSign} (${currentFacts.nakshatra} Nakshatra). DO NOT MENTION AI OR GEMINI.`;
+        const promptText = `Provide exhaustive astrological synthesis for ${name} born ${year}-${month}-${day} ${hour}:${minute} at ${city}. Vedic Ascendant: ${currentFacts.ascendant}, Moon Sign: ${currentFacts.moonSign} (${currentFacts.nakshatra} Nakshatra). DO NOT MENTION AI OR GEMINI.`;
         const aiResult = await fetchGeminiWithFailover(promptText);
         if (aiResult.success) document.getElementById('resultText').innerHTML = renderMarkdown(aiResult.text);
       } catch (err) {} finally {
@@ -1209,11 +1399,64 @@
     }
 
     function saveBirthProfile() {
-      alert("Profile saved successfully!");
+      const name = document.getElementById('name').value.trim();
+      if (!name) return;
+      const profile = {
+        name,
+        year: document.getElementById('year').value,
+        month: document.getElementById('month').value,
+        day: document.getElementById('day').value,
+        hour: document.getElementById('hour').value,
+        minute: document.getElementById('minute').value,
+        city: document.getElementById('birthCity').value,
+        lat: selectedLat,
+        lng: selectedLng,
+        tz: selectedTimezone
+      };
+
+      let profiles = JSON.parse(localStorage.getItem('savedAstroProfiles') || '[]');
+      profiles = profiles.filter(p => p.name !== name);
+      profiles.unshift(profile);
+      localStorage.setItem('savedAstroProfiles', JSON.stringify(profiles));
+      loadSavedBirthProfiles();
     }
 
-    function loadSavedBirthProfiles() {}
-    function onSelectSavedProfile() {}
+    function loadSavedBirthProfiles() {
+      const selectEl = document.getElementById('savedProfilesSelect');
+      if (!selectEl) return;
+
+      const profiles = JSON.parse(localStorage.getItem('savedAstroProfiles') || '[]');
+      selectEl.innerHTML = '<option value="">-- Saved Profiles --</option>';
+
+      profiles.forEach((p, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.innerText = `${p.name} (${p.year}-${p.month}-${p.day})`;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    function onSelectSavedProfile() {
+      const selectEl = document.getElementById('savedProfilesSelect');
+      const idx = selectEl.value;
+      if (idx === "") return;
+
+      const profiles = JSON.parse(localStorage.getItem('savedAstroProfiles') || '[]');
+      const p = profiles[idx];
+      if (!p) return;
+
+      document.getElementById('name').value = p.name;
+      document.getElementById('year').value = p.year;
+      document.getElementById('month').value = p.month;
+      document.getElementById('day').value = p.day;
+      document.getElementById('hour').value = p.hour;
+      document.getElementById('minute').value = p.minute;
+      selectPresetCity(p.city, p.lat, p.lng, p.tz);
+
+      currentFacts = calculateAstrologicalFacts(p.name, parseInt(p.year), parseInt(p.month), parseInt(p.day), parseInt(p.hour), parseInt(p.minute));
+      updateAllFactsUI();
+    }
+
     function selectPresetCity(name, lat, lng, tz) { document.getElementById('birthCity').value = name; selectedLat = lat; selectedLng = lng; }
     function onBirthCityInput() {}
     function handleKeyPress(e) { if (e.key === 'Enter') sendUserMessage(); }
