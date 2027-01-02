@@ -1284,7 +1284,27 @@
 
       const dashaLords = ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury"];
       const birthDashaLord = dashaLords[nakIdx % 9];
-      const currentMahadasha = (year <= 1990) ? "Venus Mahadasha" : `${birthDashaLord} Mahadasha`;
+
+      // Calculate exact current active Mahadasha dynamically from birth Dasha balance timeline
+      const fractionRemaining = 1.0 - (degInNak / nakSpan);
+      const startLordIdx = nakIdx % 9;
+      const birthDashaBalanceYears = DASHA_PERIODS[startLordIdx].years * fractionRemaining;
+
+      let currYearDec = year + (month - 1)/12 + day/365;
+      const nowYearDec = new Date().getFullYear() + (new Date().getMonth())/12;
+      let activeMahadashaLord = DASHA_PERIODS[startLordIdx].lord;
+
+      for (let i = 0; i < 9; i++) {
+        const dInfo = DASHA_PERIODS[(startLordIdx + i) % 9];
+        const dur = (i === 0) ? birthDashaBalanceYears : dInfo.years;
+        const endYearDec = currYearDec + dur;
+        if (nowYearDec >= currYearDec && nowYearDec < endYearDec) {
+          activeMahadashaLord = dInfo.lord;
+          break;
+        }
+        currYearDec = endYearDec;
+      }
+      const currentMahadasha = `${activeMahadashaLord} Mahadasha`;
 
       const planetLons = {
         Su: { signIdx: sunSignIdx, degInSign: sunLon % 30 },
