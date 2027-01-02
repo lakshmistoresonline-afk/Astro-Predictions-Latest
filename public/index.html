@@ -1316,6 +1316,10 @@
       }
     }
 
+    function normalizeDeg(deg) {
+      return ((deg % 360.0) + 360.0) % 360.0;
+    }
+
     function calculateAstrologicalFacts(name, year, month, day, hour, minute) {
       const tzOffsetHours = 5.5;
       const utcHour = hour - Math.floor(tzOffsetHours);
@@ -1327,9 +1331,9 @@
       const jd = day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045 + (utcHour - 12) / 24 + utcMinute / 1440;
       const d = jd - 2451545.0;
 
-      const meanMoonLon = (218.316 + 13.176396 * d) % 360;
+      const meanMoonLon = normalizeDeg(218.316 + 13.176396 * d);
       const ayanamsa = 23.85 - (2000 - year) * 0.0139;
-      const siderealMoonLon = (meanMoonLon - ayanamsa + 360) % 360;
+      const siderealMoonLon = normalizeDeg(meanMoonLon - ayanamsa);
 
       const moonSignIdx = ((Math.floor(siderealMoonLon / 30) % 12) + 12) % 12;
       const moonSign = RASHI_NAMES[moonSignIdx];
@@ -1340,11 +1344,11 @@
       const degInNak = siderealMoonLon % nakSpan;
       const pada = Math.floor(degInNak / (nakSpan / 4.0)) + 1;
 
-      const lst = (100.46 + 0.985647 * d + selectedLng + (hour + minute/60)*15) % 360;
+      const lst = normalizeDeg(100.46 + 0.985647 * d + selectedLng + (hour + minute/60)*15);
       const ascSignIdx = ((Math.floor(lst / 30) % 12) + 12) % 12;
       const ascendant = RASHI_NAMES[ascSignIdx];
 
-      const sunLon = (280.46 + 0.985647 * d - ayanamsa + 360) % 360;
+      const sunLon = normalizeDeg(280.46 + 0.985647 * d - ayanamsa);
       const sunSignIdx = ((Math.floor(sunLon / 30) % 12) + 12) % 12;
       const sunSign = RASHI_NAMES[sunSignIdx];
 
