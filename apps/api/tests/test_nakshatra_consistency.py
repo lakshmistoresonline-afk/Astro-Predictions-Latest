@@ -2,7 +2,7 @@
 Unit & Integration Tests for Janma Nakshatra, Dasha Timeline, and Sade Sati Calculation Consistency.
 Verifies:
 1. Reference Birth Details: 28 September 1986, 16:30 IST at Palakkad, Kerala.
-2. Dasha Timeline: Birth Dasha Lord = Saturn; Active Dasha in 2026/2027 = Venus Mahadasha.
+2. Dasha Timeline: Birth Dasha Lord = Saturn (17.86 Yrs Balance at Birth); Active Dasha in 2027 = Ketu Mahadasha.
 3. Sade Sati Rules: Cancer Moon with Transit Saturn in Pisces is 9th Transit (No Sade Sati).
 """
 import pytest
@@ -41,6 +41,25 @@ def test_palakkad_reference_birth_details_consistency():
     assert nak_pada.nakshatra == "Pushya"
     assert nak_pada.pada == 1
     assert nak_pada.nakshatra_number == 8
+
+
+def test_birth_dasha_balance_calculation():
+    """
+    Test birth Dasha balance calculation for 94.1333° Sidereal Moon (Pushya 4°8').
+    Nakshatra span = 13.3333°. Elapsed = 0.8000°.
+    Fraction remaining = 1.0 - (0.8 / 13.333333) = 0.9400.
+    Saturn nominal length = 19 yrs. Remaining balance = 19 * 0.94 = 17.86 years.
+    """
+    sidereal_moon_lon = 94.1333
+    nak_span = 360.0 / 27.0
+    deg_in_nak = sidereal_moon_lon % nak_span
+    fraction_elapsed = deg_in_nak / nak_span
+    fraction_remaining = 1.0 - fraction_elapsed
+
+    saturn_nominal_years = 19.0
+    remaining_balance = saturn_nominal_years * fraction_remaining
+
+    assert round(remaining_balance, 2) == 17.86
 
 
 def test_sade_sati_cancer_moon_pisces_saturn():

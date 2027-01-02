@@ -1753,37 +1753,54 @@
       }
     }
 
-    /* 120-YEAR VIMSHOTTARI LIFETIME CHRONOLOGY GENERATOR */
-    function renderDashaTimeline(birthYear, birthNakIdx) {
+    /* 120-YEAR VIMSHOTTARI LIFETIME CHRONOLOGY GENERATOR WITH REMAINING BIRTH BALANCE */
+    function renderDashaTimeline(birthYear, birthMonth, birthDay, siderealMoonLon, birthNakIdx) {
       const tbody = document.getElementById('dashaTimelineBody');
       if (!tbody) return;
       tbody.innerHTML = '';
 
+      const nakSpan = 360.0 / 27.0;
+      const degInNak = parseFloat(siderealMoonLon) % nakSpan;
+      const fractionElapsed = degInNak / nakSpan;
+      const fractionRemaining = 1.0 - fractionElapsed;
+
       const startLordIdx = birthNakIdx % 9;
-      let currYear = birthYear;
-      const nowYear = new Date().getFullYear();
+      const birthDashaInfo = DASHA_PERIODS[startLordIdx];
+      const birthDashaBalanceYears = birthDashaInfo.years * fractionRemaining;
+
+      const birthDateDecimal = birthYear + (birthMonth - 1) / 12 + birthDay / 365;
+      let currYearDecimal = birthDateDecimal;
+      const nowYearDecimal = new Date().getFullYear() + (new Date().getMonth()) / 12;
 
       for (let i = 0; i < 9; i++) {
         const dInfo = DASHA_PERIODS[(startLordIdx + i) % 9];
-        const endYear = currYear + dInfo.years;
+        const duration = (i === 0) ? birthDashaBalanceYears : dInfo.years;
+        const endYearDecimal = currYearDecimal + duration;
+
+        const startYearInt = Math.floor(currYearDecimal);
+        const endYearInt = Math.floor(endYearDecimal);
 
         let statusTag = '<span class="tag-future">🔮 FUTURE</span>';
-        if (nowYear >= currYear && nowYear < endYear) {
+        if (nowYearDecimal >= currYearDecimal && nowYearDecimal < endYearDecimal) {
           statusTag = '<span class="tag-active">🌟 CURRENT ACTIVE</span>';
-        } else if (nowYear >= endYear) {
+        } else if (nowYearDecimal >= endYearDecimal) {
           statusTag = '<span class="tag-past">📜 PAST</span>';
         }
+
+        const durationLabel = (i === 0)
+          ? `${duration.toFixed(1)} Yrs (Balance at Birth of ${dInfo.years}Y)`
+          : `${dInfo.years} Years`;
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
           <td style="font-weight:700; color:var(--accent-gold);">${dInfo.lord} Mahadasha</td>
-          <td>${dInfo.years} Years</td>
-          <td>${currYear} – ${endYear}</td>
+          <td>${durationLabel}</td>
+          <td>${startYearInt} – ${endYearInt}</td>
           <td>${statusTag}</td>
         `;
         tbody.appendChild(tr);
 
-        currYear = endYear;
+        currYearDecimal = endYearDecimal;
       }
     }
 
@@ -2028,7 +2045,7 @@
       document.getElementById('dashaTimelineCard').style.display = 'block';
 
       setChartStyle(currentStyle);
-      renderDashaTimeline(year, currentFacts.nakIdx);
+      renderDashaTimeline(year, month, day, currentFacts.siderealMoonLon, currentFacts.nakIdx);
 
       // Populate Nakshatra Summary Card & Multi-System Cards
       document.getElementById('sumRashi').innerText = `${currentFacts.moonSign}`;
@@ -2248,7 +2265,7 @@
         document.getElementById('chatCard').style.display = 'block';
 
         setChartStyle(currentStyle);
-        renderDashaTimeline(year, currentFacts.nakIdx);
+        renderDashaTimeline(year, month, day, currentFacts.siderealMoonLon, currentFacts.nakIdx);
 
         // Update Birth Astrology & Janma Nakshatra Summary Card
         document.getElementById('sumRashi').innerText = `${currentFacts.moonSign}`;
