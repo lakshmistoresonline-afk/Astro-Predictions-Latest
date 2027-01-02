@@ -1320,6 +1320,21 @@
       return ((deg % 360.0) + 360.0) % 360.0;
     }
 
+    function calculateTrueSiderealMoonLon(d, year) {
+      const L = normalizeDeg(218.3164477 + 13.17639648 * d);
+      const M = normalizeDeg(134.9633964 + 13.06499295 * d);
+      const Msun = normalizeDeg(357.5291092 + 0.98560028 * d);
+      const D = normalizeDeg(297.8501921 + 12.19074912 * d);
+      const deg2rad = Math.PI / 180.0;
+      const evection = 1.2739 * Math.sin((2 * D - M) * deg2rad);
+      const variation = 0.6583 * Math.sin(2 * D * deg2rad);
+      const annualEq = -0.1858 * Math.sin(Msun * deg2rad);
+      const centerEq = 6.2886 * Math.sin(M * deg2rad);
+      const tropMoonLon = L + centerEq + evection + variation + annualEq;
+      const ayanamsa = 23.85 - (2000 - year) * 0.0139;
+      return normalizeDeg(tropMoonLon - ayanamsa);
+    }
+
     function calculateAstrologicalFacts(name, year, month, day, hour, minute) {
       const tzOffsetHours = 5.5;
       const utcHour = hour - Math.floor(tzOffsetHours);
@@ -1331,9 +1346,8 @@
       const jd = day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045 + (utcHour - 12) / 24 + utcMinute / 1440;
       const d = jd - 2451545.0;
 
-      const meanMoonLon = normalizeDeg(218.316 + 13.176396 * d);
       const ayanamsa = 23.85 - (2000 - year) * 0.0139;
-      const siderealMoonLon = normalizeDeg(meanMoonLon - ayanamsa);
+      const siderealMoonLon = calculateTrueSiderealMoonLon(d, year);
 
       const moonSignIdx = ((Math.floor(siderealMoonLon / 30) % 12) + 12) % 12;
       const moonSign = RASHI_NAMES[moonSignIdx];
