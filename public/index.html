@@ -1388,10 +1388,10 @@
 
         currentFacts = calculateAstrologicalFacts(p.name, parseInt(p.year), parseInt(p.month), parseInt(p.day), parseInt(p.hour), parseInt(p.minute));
         updateAllFactsUI();
-        switchWorkspaceByName('overview');
-      } else {
-        switchWorkspaceByName('birthChart');
       }
+
+      // ALWAYS OPEN ON BIRTH CHART USER INPUT PAGE AS SOON AS APPLICATION OPENS
+      switchWorkspaceByName('birthChart');
 
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(e => {});
     };
