@@ -495,6 +495,31 @@
       color: var(--accent-gold);
     }
 
+    /* 120-Year Vimshottari Timeline Table */
+    .timeline-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    .timeline-table th, .timeline-table td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 0.88rem;
+    }
+
+    .timeline-table th {
+      color: var(--text-secondary);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    .tag-past { color: var(--text-secondary); font-weight: 600; }
+    .tag-active { color: var(--accent-gold); font-weight: 800; }
+    .tag-future { color: var(--accent-violet); font-weight: 600; }
+
     /* Report Navigation Bar */
     .report-nav-bar {
       display: flex;
@@ -947,6 +972,7 @@
           <div>
             <label class="field-label" for="domain">Domain for Maximum Detail</label>
             <select id="domain" class="field-select">
+              <option value="LIFETIME_TRAJECTORY" selected>🌟 FULL LIFETIME TRAJECTORY (Birth to End of Life)</option>
               <option value="CAREER">CAREER (Executive Authority & Karma)</option>
               <option value="FINANCE">FINANCE (Accumulated Assets & Wealth)</option>
               <option value="BUSINESS">BUSINESS (Commerce & Partnerships)</option>
@@ -1032,6 +1058,42 @@
           </div>
         </div>
 
+      </div>
+
+      <!-- FULL 120-YEAR VIMSHOTTARI LIFETIME DASHA CHRONOLOGY CARD -->
+      <div class="card-panel col-span-2" id="dashaTimelineCard" style="display:none;">
+        <div class="card-header">
+          <div class="card-title">
+            <span>📜 120-Year Vimshottari Dasha Lifetime Chronology (Birth to Age 120)</span>
+          </div>
+        </div>
+
+        <table class="timeline-table">
+          <thead>
+            <tr>
+              <th>Mahadasha Lord</th>
+              <th>Duration</th>
+              <th>Period Years</th>
+              <th>Status / Life Stage</th>
+            </tr>
+          </thead>
+          <tbody id="dashaTimelineBody">
+            <!-- Rendered Dasha Rows -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PREDICTION HISTORY VAULT CARD -->
+      <div class="card-panel col-span-2" id="predictionVaultCard">
+        <div class="card-header">
+          <div class="card-title">
+            <span>🏛️ Prediction History Vault & Archived Reports</span>
+          </div>
+        </div>
+
+        <div id="predictionVaultList" style="display:flex; flex-direction:column; gap:0.6rem;">
+          <div style="color: var(--text-secondary); font-size: 0.9rem;">No archived prediction reports saved yet. Generate your first prediction to archive it here.</div>
+        </div>
       </div>
 
       <!-- Prashnam Horary Query Panel -->
@@ -1324,7 +1386,7 @@
       },
       Malayalam: {
         signs: ["മേടം", "ഇടവം", "മിഥുനം", "കർക്കടകം", "ചിങ്ങം", "കന്നി", "തുലാം", "വൃശ്ചികം", "ധനു", "മകരം", "കുംഭം", "മീനം"],
-        planets: { As: "ലഗ്", Su: "സൂര്യ", Mo: "ചന്ദ്ര", Ma: "ചൊവ്വ", Me: "ബുധ", Ju: "ഗുരു", Ve: "ശുക്ര", Sa: "ശനി", Ra: "രാഹു", Ke: "കേതു" },
+        planets: { As: "ലഗ്", Su: "സൂര്യ", Mo: "ചന്ദ്ര", Ma: "ചൊവ്വ", Me: "ബുധ", Ju: "ഗുരു", Ve: "శుക്ര", Sa: "ശനി", Ra: "രാഹു", Ke: "കേതു" },
         chartTitle: "രാശി ചക്രം (D1)"
       },
       Marathi: {
@@ -1348,6 +1410,18 @@
     const NAKSHATRAS = ["Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra", "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha", "Moola", "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishta", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"];
     const CHINESE_ZODIAC = ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"];
     const FIVE_ELEMENTS = ["Wood", "Fire", "Earth", "Metal", "Water"];
+
+    const DASHA_PERIODS = [
+      { lord: "Ketu", years: 7 },
+      { lord: "Venus", years: 20 },
+      { lord: "Sun", years: 6 },
+      { lord: "Moon", years: 10 },
+      { lord: "Mars", years: 7 },
+      { lord: "Rahu", years: 18 },
+      { lord: "Jupiter", years: 16 },
+      { lord: "Saturn", years: 19 },
+      { lord: "Mercury", years: 17 }
+    ];
 
     let currentFacts = null;
     let currentStyle = 'south';
@@ -1566,23 +1640,6 @@
       }
     }
 
-    function getLangDict() {
-      const selectedLang = document.getElementById('languageSelect').value;
-      return TRANSLATIONS[selectedLang] || TRANSLATIONS.English;
-    }
-
-    function onLanguageChange() {
-      if (currentFacts) {
-        setChartStyle(currentStyle);
-      }
-    }
-
-    function scrollToReportSection(id) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    /* PILLAR 1: DIVISIONAL CHARTS (D1, D9, D10, D60) LOGIC */
     function setDivisionalChart(divType) {
       currentDivisional = divType;
       document.querySelectorAll('#kundaliCard .segmented-control button').forEach(b => {
@@ -1691,6 +1748,89 @@
       }
     }
 
+    /* 120-YEAR VIMSHOTTARI LIFETIME CHRONOLOGY GENERATOR */
+    function renderDashaTimeline(birthYear, birthNakIdx) {
+      const tbody = document.getElementById('dashaTimelineBody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const startLordIdx = birthNakIdx % 9;
+      let currYear = birthYear;
+      const nowYear = new Date().getFullYear();
+
+      for (let i = 0; i < 9; i++) {
+        const dInfo = DASHA_PERIODS[(startLordIdx + i) % 9];
+        const endYear = currYear + dInfo.years;
+
+        let statusTag = '<span class="tag-future">🔮 FUTURE</span>';
+        if (nowYear >= currYear && nowYear < endYear) {
+          statusTag = '<span class="tag-active">🌟 CURRENT ACTIVE</span>';
+        } else if (nowYear >= endYear) {
+          statusTag = '<span class="tag-past">📜 PAST</span>';
+        }
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="font-weight:700; color:var(--accent-gold);">${dInfo.lord} Mahadasha</td>
+          <td>${dInfo.years} Years</td>
+          <td>${currYear} – ${endYear}</td>
+          <td>${statusTag}</td>
+        `;
+        tbody.appendChild(tr);
+
+        currYear = endYear;
+      }
+    }
+
+    /* PREDICTION HISTORY VAULT INTEGRATION */
+    function archivePredictionVault(name, domain, text) {
+      const now = new Date();
+      const timestamp = now.toLocaleDateString() + ' ' + now.toLocaleTimeString();
+      const record = { id: Date.now(), name, domain, text, timestamp };
+
+      let vault = JSON.parse(localStorage.getItem('astroPredictionVault') || '[]');
+      vault.unshift(record);
+      if (vault.length > 20) vault.pop(); // Keep last 20 reports
+      localStorage.setItem('astroPredictionVault', JSON.stringify(vault));
+      renderPredictionVaultList();
+    }
+
+    function renderPredictionVaultList() {
+      const listContainer = document.getElementById('predictionVaultList');
+      if (!listContainer) return;
+
+      const vault = JSON.parse(localStorage.getItem('astroPredictionVault') || '[]');
+      if (vault.length === 0) {
+        listContainer.innerHTML = '<div style="color: var(--text-secondary); font-size: 0.9rem;">No archived prediction reports saved yet. Generate your first prediction to archive it here.</div>';
+        return;
+      }
+
+      listContainer.innerHTML = '';
+      vault.forEach((r, idx) => {
+        const div = document.createElement('div');
+        div.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:0.8rem 1rem; background:var(--bg-secondary); border-radius:10px; border:1px solid var(--border-color);';
+        div.innerHTML = `
+          <div>
+            <div style="font-weight:700; color:var(--accent-gold); font-size:0.95rem;">${r.name} — ${r.domain}</div>
+            <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">📅 ${r.timestamp}</div>
+          </div>
+          <button class="btn-secondary" style="padding:0.4rem 0.85rem; font-size:0.8rem;" onclick="reopenVaultReport(${idx})">📖 Re-open Report</button>
+        `;
+        listContainer.appendChild(div);
+      });
+    }
+
+    function reopenVaultReport(idx) {
+      const vault = JSON.parse(localStorage.getItem('astroPredictionVault') || '[]');
+      const r = vault[idx];
+      if (!r) return;
+
+      document.getElementById('resultCard').style.display = 'block';
+      document.getElementById('resultTitle').innerHTML = `<span>🔮 Archived Prediction Dossier: ${r.name} — ${r.domain} (${r.timestamp})</span>`;
+      document.getElementById('resultText').innerHTML = renderMarkdown(r.text);
+      document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function calculateAstrologicalFacts(name, year, month, day, hour, minute) {
       const tzOffsetHours = (selectedTimezone.includes("IST")) ? 5.5 : 0;
       const utcHour = hour - Math.floor(tzOffsetHours);
@@ -1756,7 +1896,7 @@
       return {
         name, year, month, day, hour, minute,
         ascSignIdx: ascSignIdx + 1,
-        ascendant, sunSign, moonSign, nakshatra, pada,
+        ascendant, sunSign, moonSign, nakshatra, pada, nakIdx,
         nakshatraLord: birthDashaLord,
         siderealMoonLon: siderealMoonLon.toFixed(2),
         ayanamsa: ayanamsa.toFixed(2),
@@ -1771,7 +1911,6 @@
       };
     }
 
-    /* PILLAR 5: PROFILE IMPORT & EXPORT JSON BACKUP */
     function exportProfilesJson() {
       const profiles = localStorage.getItem('savedAstroProfiles') || '[]';
       const blob = new Blob([profiles], { type: 'application/json' });
@@ -1868,8 +2007,8 @@
       document.getElementById('chatCard').style.display = 'none';
       updateLocationInfo();
       loadSavedBirthProfiles();
+      renderPredictionVaultList();
 
-      // PILLAR 3: SERVICE WORKER PWA REGISTRATION
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(err => console.log('PWA Service Worker reg skipped:', err));
       }
@@ -1996,14 +2135,13 @@
       }
     }
 
-    /* PILLAR 4: AMBIENT 432HZ CHANTING SOUND SYNTHESIZER */
     function playChantTone() {
       try {
         if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(432, audioCtx.currentTime); // 432Hz Om Frequency
+        osc.frequency.setValueAtTime(432, audioCtx.currentTime);
         gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
         osc.connect(gain);
@@ -2063,12 +2201,14 @@
         currentFacts = calculateAstrologicalFacts(name, year, month, day, hour, minute);
 
         document.getElementById('kundaliCard').style.display = 'block';
+        document.getElementById('dashaTimelineCard').style.display = 'block';
         document.getElementById('transitCard').style.display = 'block';
         document.getElementById('chartCard').style.display = 'block';
         document.getElementById('resultCard').style.display = 'block';
         document.getElementById('chatCard').style.display = 'block';
 
         setChartStyle(currentStyle);
+        renderDashaTimeline(year, currentFacts.nakIdx);
 
         // Update Birth Astrology & Janma Nakshatra Summary Card
         document.getElementById('sumRashi').innerText = `${currentFacts.moonSign}`;
@@ -2095,6 +2235,9 @@
           <span style="margin-left: 0.75rem;">Synthesizing maximum-detail predictions & remedies in ${targetLang}...</span>
         `;
 
+        const isLifetime = (domain === "LIFETIME_TRAJECTORY");
+        const domainPromptTitle = isLifetime ? "FULL LIFETIME TRAJECTORY (BIRTH TO END OF LIFE)" : domain;
+
         const promptText = `You are Astrovision Astrological Synthesis Engine. ` +
           `Perform an EXHAUSTIVE, MAXIMUM-DETAIL multi-system astrological synthesis for ${name} born on ${year}-${month}-${day} at ${hour}:${minute}.\n\n` +
           `CALCULATED ASTROLOGICAL CHART FACTS:\n` +
@@ -2105,12 +2248,12 @@
           `- Active Vimshottari Dasha: ${currentFacts.mahadasha}\n` +
           `- Chinese Zodiac Sign: ${currentFacts.chineseZodiac}\n` +
           `- Western Tropical Sign: ${currentFacts.westernSun}\n\n` +
-          `USER PREDICTION DOMAIN: ${domain}\n` +
+          `USER PREDICTION DOMAIN: ${domainPromptTitle}\n` +
           `TARGET VARSHAPHAL YEAR: ${targetVarshaphalYear}\n` +
           `REQUIRED OUTPUT LANGUAGE: ${targetLang}\n\n` +
           `CRITICAL REQUIREMENT: Write the ENTIRE prediction report in ${targetLang} with EXHAUSTIVE MAXIMUM DETAIL. DO NOT MENTION AI OR GEMINI.\n\n` +
           `Structure the response clearly into these 6 Comprehensive Sections:\n` +
-          `1. EXHAUSTIVE DOMAIN OVERVIEW & LIFE DIRECTION (${domain})\n` +
+          `1. EXHAUSTIVE DOMAIN OVERVIEW & LIFE DIRECTION (${domainPromptTitle})\n` +
           `2. DEEP PLANETARY ANALYSIS & DIVISIONAL CHART INSIGHTS (D1 Rashi, D9 Navamsha, D10 Dashamsha)\n` +
           `3. TIMEFRAME TRENDS & DASHA INFLUENCES (${currentFacts.mahadasha})\n` +
           `4. MULTI-SYSTEM PERSPECTIVES (Western Tropical Aspects & Chinese Zodiac Elements)\n` +
@@ -2127,21 +2270,23 @@
 
         if (aiResult.success) {
           document.getElementById('resultText').innerHTML = renderMarkdown(aiResult.text);
+          archivePredictionVault(name, domainPromptTitle, aiResult.text);
         } else {
-          document.getElementById('resultText').innerText =
-            `✦ ASTROVISION MULTI-SYSTEM PREDICTION & REMEDIES DOSSIER (${domain.toUpperCase()})\n` +
+          const fallbackText = `✦ ASTROVISION MULTI-SYSTEM PREDICTION & REMEDIES DOSSIER (${domainPromptTitle})\n` +
             `------------------------------------------------------------\n` +
             `Native: ${name} | Language: ${targetLang}\n` +
             `Vedic Ascendant: ${currentFacts.ascendant} | Moon Sign: ${currentFacts.moonSign} (${currentFacts.nakshatra})\n` +
             `Active Timing Period: ${currentFacts.mahadasha} | Chinese Zodiac: ${currentFacts.chineseZodiac}\n\n` +
-            `1. CORE DOMAIN OVERVIEW (${domain}):\n` +
-            `The ${currentFacts.ascendant} Ascendant combined with ${currentFacts.moonSign} Moon in ${currentFacts.nakshatra} Nakshatra indicates strong focus in the ${domain} domain. The active ${currentFacts.mahadasha} period brings pivotal opportunities for growth.\n\n` +
+            `1. CORE DOMAIN OVERVIEW (${domainPromptTitle}):\n` +
+            `The ${currentFacts.ascendant} Ascendant combined with ${currentFacts.moonSign} Moon in ${currentFacts.nakshatra} Nakshatra indicates strong focus in the ${domainPromptTitle} domain. The active ${currentFacts.mahadasha} period brings pivotal opportunities for growth.\n\n` +
             `2. PERSONALIZED VEDIC REMEDIES & POOJAS:\n` +
             `- Recommended Pooja: Perform Rudrabhishekam & Navagraha Shanti Pooja on Mondays.\n` +
             `- Daily Beeja Mantra: Chant 'Om Namah Shivaya' & 'Om Sham Shanayscharaya Namaha' 108 times daily at sunrise.\n` +
             `- Recommended Vrata: Observe fast on Mondays or Saturdays.\n` +
             `- Prescribed Gemstone: Wear Yellow Sapphire or Emerald in Gold/Silver ring on auspicious Thursday morning.\n` +
             `- Charitable Donation (Dana): Donate black sesame, milk, and yellow grains on Saturdays.`;
+          document.getElementById('resultText').innerText = fallbackText;
+          archivePredictionVault(name, domainPromptTitle, fallbackText);
         }
       } catch (err) {
         console.error("Generation error:", err);
