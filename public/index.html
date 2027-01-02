@@ -991,7 +991,7 @@
           </div>
           <div>
             <label class="field-label" for="targetVarshaphalYear">Target Varshaphal Year</label>
-            <input type="number" id="targetVarshaphalYear" class="field-input" value="2026" min="2020" max="2100">
+            <input type="number" id="targetVarshaphalYear" class="field-input" value="2027" min="2020" max="2100">
           </div>
         </div>
 
@@ -1095,7 +1095,7 @@
 
         <div class="field-group">
           <label class="field-label" for="prashnaQuestion">Enter Your Specific Question (Prashna Query) *</label>
-          <input type="text" id="prashnaQuestion" class="field-input" value="Will my career promotion and financial growth succeed in 2026?" placeholder="e.g. Will I pass my exam? Will my health issue resolve?">
+          <input type="text" id="prashnaQuestion" class="field-input" value="Will my career promotion and financial growth succeed in 2027?" placeholder="e.g. Will I pass my exam? Will my health issue resolve?">
           <div id="prashnaQuestionError" class="field-error">Please enter a question for Prashnam.</div>
         </div>
 
@@ -1200,7 +1200,7 @@
             <div class="system-card-row"><span class="system-card-label">Ketu Transit:</span><span class="system-card-value">Leo (Simha)</span></div>
           </div>
           <div class="system-card">
-            <div class="system-card-title">📅 Varshaphal (<span id="vYearLabel">2026</span>)</div>
+            <div class="system-card-title">📅 Varshaphal (<span id="vYearLabel">2027</span>)</div>
             <div class="system-card-row"><span class="system-card-label">Muntha House:</span><span class="system-card-value" id="vMuntha">House 10</span></div>
             <div class="system-card-row"><span class="system-card-label">Annual Lord:</span><span class="system-card-value" id="vLord">Jupiter</span></div>
           </div>
@@ -1964,8 +1964,10 @@
     }
 
     window.onload = function() {
-      // Default Target Varshaphal Year to current year (2027)
-      document.getElementById('targetVarshaphalYear').value = new Date().getFullYear();
+      // Default Target Varshaphal Year & Prashna Question Year to current year (2027)
+      const currentYear = new Date().getFullYear();
+      document.getElementById('targetVarshaphalYear').value = currentYear;
+      document.getElementById('prashnaQuestion').value = `Will my career promotion and financial growth succeed in ${currentYear}?`;
 
       updateLocationInfo();
       loadSavedBirthProfiles();
