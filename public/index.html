@@ -2000,14 +2000,49 @@
     }
 
     window.onload = function() {
-      document.getElementById('kundaliCard').style.display = 'none';
-      document.getElementById('transitCard').style.display = 'none';
-      document.getElementById('chartCard').style.display = 'none';
-      document.getElementById('resultCard').style.display = 'none';
-      document.getElementById('chatCard').style.display = 'none';
+      // Default Target Varshaphal Year to current year (2027)
+      document.getElementById('targetVarshaphalYear').value = new Date().getFullYear();
+
       updateLocationInfo();
       loadSavedBirthProfiles();
       renderPredictionVaultList();
+
+      // AUTO-POPULATE CHART AND DASHBOARD CARDS IMMEDIATELY ON PAGE LOAD
+      const name = document.getElementById('name').value.trim() || "Subramanian T S";
+      const year = parseInt(document.getElementById('year').value) || 1986;
+      const month = parseInt(document.getElementById('month').value) || 9;
+      const day = parseInt(document.getElementById('day').value) || 28;
+      const hour = parseInt(document.getElementById('hour').value) || 16;
+      const minute = parseInt(document.getElementById('minute').value) || 30;
+
+      currentFacts = calculateAstrologicalFacts(name, year, month, day, hour, minute);
+
+      document.getElementById('kundaliCard').style.display = 'block';
+      document.getElementById('transitCard').style.display = 'block';
+      document.getElementById('chartCard').style.display = 'block';
+      document.getElementById('dashaTimelineCard').style.display = 'block';
+
+      setChartStyle(currentStyle);
+      renderDashaTimeline(year, currentFacts.nakIdx);
+
+      // Populate Nakshatra Summary Card & Multi-System Cards
+      document.getElementById('sumRashi').innerText = `${currentFacts.moonSign}`;
+      document.getElementById('sumNakshatra').innerText = `${currentFacts.nakshatra}`;
+      document.getElementById('sumPada').innerText = `Pada ${currentFacts.pada}`;
+      document.getElementById('sumLord').innerText = `${currentFacts.nakshatraLord}`;
+      document.getElementById('sumMoonDeg').innerText = `${currentFacts.siderealMoonLon}°`;
+      document.getElementById('sumAyanamsa').innerText = `Lahiri (${currentFacts.ayanamsa}°)`;
+
+      document.getElementById('vYearLabel').innerText = new Date().getFullYear();
+      document.getElementById('vLagna').innerText = currentFacts.ascendant;
+      document.getElementById('vMoon').innerText = currentFacts.moonSign;
+      document.getElementById('vNak').innerText = `${currentFacts.nakshatra} (Pada ${currentFacts.pada})`;
+      document.getElementById('vDasha').innerText = currentFacts.mahadasha;
+      document.getElementById('sadeSatiStatus').innerText = currentFacts.sadeSatiStatusText;
+      document.getElementById('wSun').innerText = currentFacts.westernSun;
+      document.getElementById('wAsc').innerText = currentFacts.westernRising;
+      document.getElementById('cAnimal').innerText = currentFacts.chineseAnimal;
+      document.getElementById('cElem').innerText = currentFacts.chineseElement;
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(err => console.log('PWA Service Worker reg skipped:', err));
