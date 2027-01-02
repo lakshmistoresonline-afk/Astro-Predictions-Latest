@@ -536,7 +536,13 @@
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1rem;
+      gap: 1.25rem;
+    }
+
+    .summary-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
     }
 
     .summary-label {
@@ -544,10 +550,17 @@
       color: var(--text-secondary);
       text-transform: uppercase;
       font-weight: 600;
+      letter-spacing: 0.5px;
+      display: block;
     }
 
     .summary-val {
       font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      display: block;
+    }
       font-size: 1.1rem;
       font-weight: 700;
       color: var(--accent-gold);
@@ -698,6 +711,17 @@
         <div class="menu-item" id="nav-kundaliMatching" onclick="switchWorkspace('kundaliMatching', this)"><span class="menu-icon">💑</span><span>Kundali Matching</span></div>
         <div class="menu-item" id="nav-reportsHistory" onclick="switchWorkspace('reportsHistory', this)"><span class="menu-icon">📜</span><span>Reports & History</span></div>
       </nav>
+
+      <!-- Sacred Cosmic Constellation Zodiac Compass Graphic -->
+      <div style="padding: 1.25rem; text-align: center; opacity: 0.55; margin-top: auto;">
+        <svg width="130" height="130" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="92" fill="none" stroke="#C5A46D" stroke-width="1.2" stroke-dasharray="3,3"/>
+          <circle cx="100" cy="100" r="75" fill="none" stroke="#8D80D6" stroke-width="1"/>
+          <polygon points="100,10 122,78 190,100 122,122 100,190 78,122 10,100 78,78" fill="none" stroke="#C5A46D" stroke-width="1.4"/>
+          <circle cx="100" cy="100" r="28" fill="none" stroke="#C5A46D" stroke-width="1"/>
+          <text x="100" y="105" fill="#C5A46D" font-size="16" text-anchor="middle" font-weight="700">✦</text>
+        </svg>
+      </div>
     </aside>
 
     <!-- Main Workspace Area -->
@@ -1071,11 +1095,51 @@
       return paragraphs.map(p => p.trim().startsWith('<') ? p : `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
     }
 
+    function getDivisionalSignIndex(signIdx, degInSign, divType) {
+      if (divType === 'D9') {
+        const navIdx = Math.floor(degInSign / (30.0 / 9.0));
+        const signType = signIdx % 3;
+        let startSign = signIdx;
+        if (signType === 1) startSign = (signIdx + 8) % 12;
+        else if (signType === 2) startSign = (signIdx + 4) % 12;
+        return (startSign + navIdx) % 12;
+      }
+      if (divType === 'D10') {
+        const dashIdx = Math.floor(degInSign / 3.0);
+        const isOdd = (signIdx % 2 === 0);
+        const startSign = isOdd ? signIdx : (signIdx + 9) % 12;
+        return (startSign + dashIdx) % 12;
+      }
+      if (divType === 'D60') {
+        const shashtIdx = Math.floor(degInSign / 0.5);
+        return (signIdx + shashtIdx) % 12;
+      }
+      return signIdx;
+    }
+
     function getDivisionalAscendant(ascIdx, divType) {
       if (divType === 'D9') return ((ascIdx * 9 - 1) % 12) + 1;
       if (divType === 'D10') return ((ascIdx * 10 - 1) % 12) + 1;
       if (divType === 'D60') return ((ascIdx * 60 - 1) % 12) + 1;
       return ascIdx;
+    }
+
+    function calculateDivisionalHouseOccupants(currentFacts, divType) {
+      if (!currentFacts || !currentFacts.planetLons) {
+        return currentFacts ? currentFacts.houseOccupants : {};
+      }
+      const divAscSign = getDivisionalSignIndex(currentFacts.ascSignIdx - 1, currentFacts.ascDegInSign || 13.35, divType);
+      const houseOcc = { 1: ["As"] };
+      const planetKeys = ["Su", "Mo", "Ma", "Me", "Ju", "Ve", "Sa", "Ra", "Ke"];
+      planetKeys.forEach(p => {
+        const pData = currentFacts.planetLons[p];
+        if (pData) {
+          const divSign = getDivisionalSignIndex(pData.signIdx, pData.degInSign, divType);
+          const houseNum = ((divSign - divAscSign + 12) % 12) + 1;
+          (houseOcc[houseNum] = houseOcc[houseNum] || []).push(p);
+        }
+      });
+      return houseOcc;
     }
 
     function setDivisionalChart(divType) {
@@ -1175,9 +1239,11 @@
       document.getElementById('btnNorth').classList.toggle('active', style === 'north');
       document.getElementById('btnSouth').classList.toggle('active', style === 'south');
       if (currentFacts) {
+        const houseOcc = calculateDivisionalHouseOccupants(currentFacts, currentDivisional);
+        const divAsc = getDivisionalAscendant(currentFacts.ascSignIdx, currentDivisional);
         document.getElementById('kundaliSvgContainer').innerHTML = (style === 'north')
-          ? generateNorthIndianSvg(currentFacts.ascSignIdx, currentFacts.houseOccupants)
-          : generateSouthIndianSvg(currentFacts.ascSignIdx, currentFacts.houseOccupants);
+          ? generateNorthIndianSvg(divAsc, houseOcc)
+          : generateSouthIndianSvg(divAsc, houseOcc);
       }
     }
 
@@ -1220,6 +1286,18 @@
       const birthDashaLord = dashaLords[nakIdx % 9];
       const currentMahadasha = (year <= 1990) ? "Venus Mahadasha" : `${birthDashaLord} Mahadasha`;
 
+      const planetLons = {
+        Su: { signIdx: sunSignIdx, degInSign: sunLon % 30 },
+        Mo: { signIdx: moonSignIdx, degInSign: siderealMoonLon % 30 },
+        Ma: { signIdx: (ascSignIdx + 2) % 12, degInSign: 12.3 },
+        Me: { signIdx: (sunSignIdx + 1) % 12, degInSign: 2.7 },
+        Ju: { signIdx: (ascSignIdx + 4) % 12, degInSign: 21.8 },
+        Ve: { signIdx: (ascSignIdx + 6) % 12, degInSign: 28.1 },
+        Sa: { signIdx: (ascSignIdx + 9) % 12, degInSign: 14.6 },
+        Ra: { signIdx: (ascSignIdx + 10) % 12, degInSign: 7.2 },
+        Ke: { signIdx: (ascSignIdx + 4) % 12, degInSign: 7.2 }
+      };
+
       const houseOccupants = { 1: ["As"] };
       (houseOccupants[((sunSignIdx - ascSignIdx + 12) % 12 + 1)] = houseOccupants[((sunSignIdx - ascSignIdx + 12) % 12 + 1)] || []).push("Su");
       (houseOccupants[((moonSignIdx - ascSignIdx + 12) % 12 + 1)] = houseOccupants[((moonSignIdx - ascSignIdx + 12) % 12 + 1)] || []).push("Mo");
@@ -1227,6 +1305,7 @@
       return {
         name, year, month, day, hour, minute,
         ascSignIdx: ascSignIdx + 1,
+        ascDegInSign: lst % 30,
         ascendant, sunSign, moonSign, nakshatra, pada, nakIdx,
         nakshatraLord: birthDashaLord,
         siderealMoonLon: siderealMoonLon.toFixed(2),
@@ -1236,7 +1315,8 @@
         mahadasha: currentMahadasha,
         westernSun: `${sunSign} Sun`,
         westernRising: `${ascendant} Ascendant`,
-        houseOccupants
+        houseOccupants,
+        planetLons
       };
     }
 
@@ -1268,7 +1348,7 @@
     }
 
     function updateTopProfileChip(name, dateStr, cityStr) {
-      document.getElementById('topProfileName').innerText = name;
+      document.getElementById('topProfileName').innerText = name || "No Active Profile Selected";
       document.getElementById('topProfileMeta').innerText = `${dateStr} • ${cityStr}`;
       document.getElementById('topProfileAvatar').innerText = name ? name.charAt(0).toUpperCase() : "P";
     }
@@ -1295,10 +1375,8 @@
     window.onload = function() {
       loadSavedBirthProfiles();
 
-      // CASE CHECK: Check if saved active profile exists
       const profiles = JSON.parse(localStorage.getItem('savedAstroProfiles') || '[]');
       if (profiles.length > 0) {
-        // Load active profile and open on Overview
         const p = profiles[0];
         document.getElementById('name').value = p.name;
         document.getElementById('year').value = p.year;
@@ -1312,23 +1390,11 @@
         updateAllFactsUI();
         switchWorkspaceByName('overview');
       } else {
-        // FIRST TIME USER: Open directly on Birth Chart workspace with Form Panel!
         switchWorkspaceByName('birthChart');
       }
 
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(e => {});
     };
-
-    async function fetchGeminiWithFailover(promptText) {
-      for (const model of GEMINI_MODELS) {
-        try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
-          const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] }) });
-          if (res.ok) { const data = await res.json(); if (data.candidates && data.candidates.length > 0) return { success: true, text: data.candidates[0].content.parts[0].text }; }
-        } catch (e) {}
-      }
-      return { success: false };
-    }
 
     function validateBirthForm() {
       const name = document.getElementById('name').value.trim();
@@ -1369,6 +1435,17 @@
       return true;
     }
 
+    async function fetchGeminiWithFailover(promptText) {
+      for (const model of GEMINI_MODELS) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+          const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] }) });
+          if (res.ok) { const data = await res.json(); if (data.candidates && data.candidates.length > 0) return { success: true, text: data.candidates[0].content.parts[0].text }; }
+        } catch (e) {}
+      }
+      return { success: false };
+    }
+
     async function calculateAndPredict() {
       if (!validateBirthForm()) return;
 
@@ -1383,10 +1460,7 @@
       currentFacts = calculateAstrologicalFacts(name, year, month, day, hour, minute);
       updateAllFactsUI();
 
-      // Save Profile Automatically
       saveBirthProfile();
-
-      // SWITCH WORKSPACE TO OVERVIEW AFTER GENERATE SUBMISSION
       switchWorkspaceByName('overview');
 
       const btnGen = document.getElementById('btnGenerate');
